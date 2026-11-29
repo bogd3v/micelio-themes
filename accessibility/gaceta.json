@@ -1,27 +1,27 @@
 {
-  "version": "0.1.0",
-  "core": "bc9fb2f",
-  "date": "2026-11-20",
+  "version": "0.1.1",
+  "core": "1288a69",
+  "date": "2026-11-28",
   "by": "Alejandro Ramirez Garcia",
-  "method": "micelio bc9fb2f (the pin of this repository's workflows) with this repository's themes/gaceta 0.1.0, built with MICELIO_SPECIMEN=1 and NUXT_PUBLIC_THEME=gaceta, served against the mock Strapi; Playwright, Chromium only. Every line but the two screen-reader ones was run by an agent (Claude Code), not by a person and not with a screen reader, under the supervision of the person in by: with the specs of the core's theme suite (a11y, core-a11y, focus-order, focus-visible, focus-not-obscured, notice-room, reflow, motion/reduced: 162 + 33 passed) and with keyboard, order and target-size scripts over 6 pages x 3 modes x 1280 and 390 px x privacy notice shown and dismissed. screen-reader.names and screen-reader.announcements are not verified: the maintainer chose not to run them for this version.",
+  "method": "micelio 1288a69 (the pin of this repository's workflows) with themes/ of this repository at 92aae16 and gaceta's version raised to 0.1.1, built with MICELIO_SPECIMEN=1 and NUXT_PUBLIC_THEME=gaceta, served against the mock Strapi; Playwright, Chromium only. Every line but the two screen-reader ones was run by an agent (Claude Code), not by a person and not with a screen reader, under the supervision of the person in by: the specs of the core's theme suite (a11y, core-a11y, focus-order, focus-visible, focus-not-obscured, notice-room, reflow, motion/reduced: 174 + 33 passed) and keyboard, focus, order, zoom, forced-colors and target-size scripts over 6 pages x 3 modes x 1280 and 390 px x privacy notice shown and dismissed, with the newsletter consent, testimonials and composition group of core 1288a69 on the specimen. screen-reader.names and screen-reader.announcements are not verified: the maintainer chose not to run them.",
   "lines": {
     "keyboard.operable": {
       "result": "pass",
-      "note": "72 runs, 6906 Tab stops: every visible control was a stop (6906 of 6906). Operated by keyboard: the mode switch by Enter and Space (84 of 84), topic chips (72 of 72), details/summary (192 of 192), text fields (144 of 144), the slider by its buttons, the arrow keys and its dots (6 of 6 runs). Chromium only, no screen reader."
+      "note": "72 runs, 6978 Tab stops: every visible control was a stop (6978 of 6978). Operated by keyboard: the mode switch by Enter and Space (84 of 84), topic chips (72 of 72), details/summary (192 of 192), text fields (144 of 144), the newsletter's consent checkbox on the specimen by Space (48 of 48, normal and forced colors), the slider by its buttons, the arrow keys and its dots (6 of 6 runs). The testimonials' source is the blockquote's cite attribute, not a link, so it adds no stop. Chromium only, no screen reader."
     },
     "keyboard.order": {
       "result": "fail",
       "cause": "core",
       "issue": "https://github.com/bogd3v/micelio/issues/792",
-      "note": "Core markup, the same two pairs as in bogota.json and cartel.json: on About at 1280 px, in the three modes, the code block comes before the 'search' link above it and 'Buy me a coffee' before 'LinkedIn'. WCAG 2.4.3. Not seen at 390 px. Everything else matched the visual order: focus-order.spec.ts on home and the specimen (12 runs) and a script that compares each Tab stop with its position on blog, article, About and the Spanish article (24 runs, 1656 stops; fixed and sticky stops left out; the Back to top button comes last). The theme does not change the DOM order. The same failure with the starter theme was not run."
+      "note": "Core markup, the same two pairs as in the 0.1.0 record, espora.json and cartel.json: on About at 1280 px, in the three modes, the code block comes before the 'search' link above it and 'Buy me a coffee' before 'LinkedIn'. WCAG 2.4.3. Not seen at 390 px. Still there on core 1288a69, although bogd3v/micelio#792 is closed. Everything else matched the visual order: focus-order.spec.ts on home and the specimen and a script that compares each Tab stop with its position on blog, article, About and the Spanish article (24 runs, 1656 stops; fixed and sticky stops left out). The theme does not change the DOM order."
     },
     "keyboard.focus-visible": {
       "result": "pass",
-      "note": "focus-visible.spec.ts: a card link and the blog search field show an indicator, and core-a11y.spec.ts: the log and row post-list variants show 3:1, normal and forced colors; prensa, archivo and microfilm at 1280 and 390 px. Not every Tab stop was measured."
+      "note": "Every Tab stop of the 6 pages was measured in normal colors (72 runs, 6978 stops): focusing it changes pixels around it by 3:1 or more, the new consent checkbox, newsletter fields and composition group included, except the floating Back to top button (Volver arriba), in 72 of 72 runs. Its ring is the browser's default 1px ring over the theme's 1px ink border. A second script, 5 runs of 12 shots on the specimen and the article: in the 51 shots where the page held still, no pixel changed 3:1, the largest change 2.1:1 in prensa and 1.76:1 in microfilm; the other 9, on the specimen at 1280 px, scrolled 23 to 232 px between the focused and unfocused shot and compare different backdrops. With the starter theme every shot changed 3:1 or more. It passes on the maintainer's decision that this ring counts, as D-BOG-16 for espora; a 3:1 indicator for it is planned for gaceta 0.1.2. focus-visible.spec.ts and core-a11y.spec.ts also pass."
     },
     "keyboard.focus-not-hidden": {
       "result": "pass",
-      "note": "focus-not-obscured.spec.ts (home, blog, article, about, and no stop hidden by Back to top, notice shown and dismissed) and notice-room.spec.ts (the end of each page clear of the privacy notice at 800 and 1280 px, and no room added once dismissed); prensa, archivo and microfilm at 1280 and 390 px. At 390 px, the last topic chip of the filter rail of home and blog (Linux and open source) takes the focus with 21 of 228 px on screen and the rail does not scroll to it (not fully hidden, so it passes); the rail's CSS is the core's (.myc-latest-filters)."
+      "note": "focus-not-obscured.spec.ts (home, blog, article, about, and no stop hidden by Back to top, notice shown and dismissed) and notice-room.spec.ts; prensa, archivo and microfilm at 1280 and 390 px. No stop of the specimen, with its new markup, was fully hidden (24 runs). At 390 px, the last topic chip of the filter rail of home and blog (Linux and open source) takes the focus with 21 of 228 px on screen and the rail does not scroll to it (not fully hidden, so it passes); the rail's CSS is the core's (.myc-latest-filters)."
     },
     "keyboard.skip-link": {
       "result": "pass",
@@ -33,7 +33,7 @@
     },
     "screen-reader.landmarks": {
       "result": "pass",
-      "note": "axe (wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa) of a11y.spec.ts on every page of the suite and the Spanish article, no violation, prensa, archivo and microfilm at 1280 and 390 px. From the DOM, not with a screen reader."
+      "note": "axe (wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa) of a11y.spec.ts on home, blog, article, about and the specimen with its composition group, no violation, prensa, archivo and microfilm at 1280 and 390 px; core-a11y.spec.ts on the Spanish article. From the DOM, not with a screen reader."
     },
     "screen-reader.headings": {
       "result": "pass",
@@ -41,11 +41,11 @@
     },
     "screen-reader.names": {
       "result": "not-verified",
-      "note": "The maintainer chose not to run this line with a screen reader for this version (D-BOG-14); the agent did not run it."
+      "note": "The maintainer chose not to run this line with a screen reader for this version (D-BOG-14, kept for micelio 0.10.0); the agent did not run it."
     },
     "screen-reader.announcements": {
       "result": "not-verified",
-      "note": "The maintainer chose not to run this line with a screen reader for this version (D-BOG-14); the agent did not run it."
+      "note": "The maintainer chose not to run this line with a screen reader for this version (D-BOG-14, kept for micelio 0.10.0); the agent did not run it."
     },
     "screen-reader.language": {
       "result": "pass",
@@ -53,7 +53,7 @@
     },
     "zoom.200": {
       "result": "pass",
-      "note": "640 x 400 px at a device pixel ratio of 2: no horizontal overflow on 6 pages x 3 modes x notice shown and dismissed (36 runs). Checked by script, not by a person looking at each page."
+      "note": "640 x 400 px at a device pixel ratio of 2: no horizontal overflow on 6 pages x 3 modes x notice shown and dismissed (36 runs), the specimen with its new markup included. Checked by script, not by a person looking at each page."
     },
     "zoom.reflow-320": {
       "result": "pass",
@@ -69,11 +69,11 @@
     },
     "motion.forced-colors": {
       "result": "pass",
-      "note": "forcedColors active, 42 runs and 3495 Tab stops: every stop with part of it on screen changed at least 3:1 in the pixels around it when focused; pressed and unpressed toggles differ; no icon was hidden; the blog search field has its border (screenshots, prensa and microfilm). The language, mode and icon buttons have no border of their own, their text or icon is visible. Chromium emulation, not a Windows high contrast theme."
+      "note": "forcedColors active, 42 runs and 3774 Tab stops: every stop with part of it on screen changed 3:1 in the pixels around it when focused; pressed and unpressed toggles differ; no icon hidden; the blog search field sits in a bordered host. On the specimen (12 more runs) the consent checkbox, the newsletter fields and the composition group show the focus, and the rating is text. The core's specimen frame (modules/theme/specimen/specimen.css, overflow: clip) clips the outline of the first post row of its regions section to its bottom edge, off screen at 1280 px with the notice dismissed: noted, not failed, by the maintainer's decision. Chromium emulation, not a Windows high contrast theme."
     },
     "pointer.target-size": {
       "result": "pass",
-      "note": "axe wcag22aa target-size: no violation in the runs of a11y.spec.ts. By hand, with a script (article and Spanish article, 3 modes, 1280 and 390 px, 12 runs): the 5 sliders' previous and next buttons are 44 x 44 px; the dots are 24 x 4 (active) and 40 x 4 px, below 24 px high, and pass by spacing: the nearest other target is 20 px or more from the centre of each (12 px needed); the table-of-contents links are 38 px high or more at 1280 and 44 px at 390, and at least 24 px wide. No other target outside running text was below 24 px without room."
+      "note": "axe wcag22aa target-size: no violation in the runs of a11y.spec.ts. By hand, with scripts: the sliders' buttons are 44 x 44 px; the dots 24 x 4 and 40 x 4 px pass by spacing (nearest other target 20 px or more, 12 needed); table-of-contents links are 38 px high or more (12 runs, article and Spanish article). The newsletter's consent checkbox is 13 x 13 px and passes by spacing: the nearest other target is 24.5 px from its centre, and its label, up to 887 px wide, toggles it (48 of 48). No other target outside running text was below 24 px without room."
     },
     "pointer.dragging": {
       "result": "pass",
