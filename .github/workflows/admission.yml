@@ -1,7 +1,7 @@
 name: Admission
 
 # A pull request admits the themes it changes, the way publishing admits them (docs/themes/publishing-a-theme.md of bogd3v/micelio): theme:check and
-# theme:pack, performance budgets per site mode, visual regression and axe. Pinned to one core commit (1288a69, until v0.10.0 is tagged): replace 1288a69 and core-ref together
+# theme:pack, performance budgets per site mode, visual regression and axe. Pinned to one core release (v0.10.0): replace v0.10.0 and core-ref together
 # with the other workflows. Baselines are read from __screenshots__/<id>/ and the accessibility record from accessibility/<id>.json.
 # Each theme is admitted from its own folder, as publish.yml does: a build that holds every theme of the repository compiles the slots of
 # the others in as chunks loaded on demand, and their entries count against the JavaScript budget of a theme that never ships with them.
@@ -58,11 +58,11 @@ jobs:
       fail-fast: false
       matrix:
         theme: ${{ fromJSON(needs.themes.outputs.ids) }}
-    uses: bogd3v/micelio/.github/workflows/theme-admission.yml@1288a692161351f3c439e4965d5ad846c152ca8d
+    uses: bogd3v/micelio/.github/workflows/theme-admission.yml@v0.10.0
     with:
       theme-dirs: themes/${{ matrix.theme }}
       themes: '["${{ matrix.theme }}"]'
-      core-ref: 1288a692161351f3c439e4965d5ad846c152ca8d
+      core-ref: v0.10.0
       artifact-prefix: admission-${{ matrix.theme }}
     permissions:
       contents: read
