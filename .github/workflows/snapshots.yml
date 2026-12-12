@@ -2,7 +2,7 @@ name: Snapshots
 
 # Renders the visual baselines in the Playwright image of the core and uploads them as admission-snapshots-<id>; nothing is committed
 # (docs/themes/publishing-a-theme.md of bogd3v/micelio, section 6). Review the images, unzip them into __screenshots__/<id>/ and commit.
-# Pinned to one core commit (2243b9c, until the next release is tagged): replace 2243b9c and core-ref together with the other workflows.
+# Pinned to one core commit (598c4a4, until the next release is tagged): replace 598c4a4 and core-ref together with the other workflows.
 on: workflow_dispatch
 
 permissions:
@@ -10,9 +10,9 @@ permissions:
 
 jobs:
   snapshots:
-    uses: bogd3v/micelio/.github/workflows/theme-snapshots.yml@2243b9c8311d92bbc963d95d0c5f8079e81b0e16
+    uses: bogd3v/micelio/.github/workflows/theme-snapshots.yml@598c4a49524c6a71df2383f6dfd89f31595feb98
     with:
       theme-dirs: themes
-      core-ref: 2243b9c8311d92bbc963d95d0c5f8079e81b0e16
+      core-ref: 598c4a49524c6a71df2383f6dfd89f31595feb98
     permissions:
       contents: read
