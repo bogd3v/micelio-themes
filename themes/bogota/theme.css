@@ -11,3 +11,13 @@ html {
         outline-color: var(--focus);
     }
 }
+
+/* About diagram: in JetBrains Mono at the core's .08em "OTHER AP NETWORKS" is wider than its box; this spacing fits it and keeps the size */
+.myc-home-section svg[role="img"] text {
+    letter-spacing: -0.005em;
+}
+
+/* The About diagram and the home fediverse diagrams: JetBrains Mono or a reader's text spacing widens their text past the viewBox; show it whole */
+.myc-home-section svg {
+    overflow: visible;
+}
