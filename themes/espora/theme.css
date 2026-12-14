@@ -1,5 +1,12 @@
 /* Espora's own styling of the public hooks; the core styles everything else from the roles (ADR 0005, section 4). */
 
+/* Claro: Chrome's own 1px amber focus ring is 2.1:1 on the page (WCAG 1.4.11, 2.4.7). Only its color is set, and not in forced colors, where the core's rings use Highlight. */
+@media not (forced-colors) {
+    [data-theme="claro"] :focus-visible:not(:target) {
+        outline-color: var(--focus);
+    }
+}
+
 /* Titles are set heavy in Bricolage Grotesque, not light and wide */
 .myc-hero-title,
 .myc-home-lede-title,
