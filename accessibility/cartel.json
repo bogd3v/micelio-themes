@@ -1,83 +1,85 @@
 {
-  "version": "0.1.1",
-  "core": "1288a69",
-  "date": "2026-11-28",
+  "version": "0.1.2",
+  "core": "598c4a4",
+  "date": "2026-12-14",
   "by": "Alejandro Ramirez Garcia",
-  "method": "micelio 1288a69 (1288a692) with this repository's themes/cartel at 0.1.1 (main 92aae16 plus the change of bogd3v/micelio-themes#30), built with MICELIO_SPECIMEN=1 and served against the mock Strapi, in Playwright 1.63.0 with its Chromium only (not Firefox or WebKit). An agent (Claude) ran every line but screen-reader.names and screen-reader.announcements under the maintainer's supervision, with the core's theme suite specs and Playwright probe scripts, not with a screen reader: 6 pages (home, blog, article, about, specimen, Spanish article) x papel/tinta x 1280/390 px x notice shown/dismissed = 48 runs and 4660 Tab stops, plus forced colors (28 runs), 200 % zoom, 320 px, WCAG 1.4.12 CSS and reduced motion by emulation. The images of the mock's CDN were replaced by a 1 px image. The two screen-reader lines were not run: the maintainer chose not to run them for this version.",
+  "method": "micelio 598c4a4 (the pin of this repository's workflows) with themes/ of micelio-themes main 9dafb47 plus this release's change (cartel 0.1.2), built with MICELIO_SPECIMEN=1 and NUXT_PUBLIC_THEME=cartel, against the mock Strapi. An agent (Claude Code) ran 16 of the 18 lines under the supervision of the person in by: the core's theme specs and p43 probe specs in Playwright, and it read captures for order, forced colors and diagrams. Not by a person, and no screen reader. Chromium only, papel and tinta at 1280 and 390 px (320 px and 200 % where a note says so). The two screen-reader lines were not run: the maintainer chose not to run them for this version, so there is no maintainer run and the record is partial. Nothing is copied from the 0.1.1 record.",
   "lines": {
     "keyboard.operable": {
       "result": "pass",
-      "note": "48 runs, 4660 Tab stops, the same walk as keyboard.focus-visible: every visible control is a Tab stop. This probe counted 4668 stops for 4668 visible controls, 2 more on each of the 4 specimen runs with the notice dismissed (270 and 254, the counts of the runs with the notice shown). Operated with the keyboard: the mode switch with Enter and Space (56 of 56), details (248 of 248), filter chips (48 of 48), text fields (96 of 96), and the newsletter's new consent checkbox with Space (24 of 24). The two Mermaid diagrams of the specimen are Tab stops once drawn (8 of 8 specimen runs). The slider is operated as in pointer.dragging."
+      "note": "Tab walk of home, blog, article, About, specimen and the Spanish article, privacy notice shown and dismissed, papel and tinta at 1280 and 390 px (48 runs): no visible control was left out. Operated by keyboard in all 4 projects, notice dismissed: a gallery picture opens the lightbox; the slider moves with the arrow keys, Previous, Next and a dot; Copy code copies; the Spanish article's table scrolls at 320 px with the arrow keys; <details>, consent checkboxes, the theme switch, category and tag chips, the blog's view switch, sort and search field. Enter on a playground's Run starts it, but its runtime does not load on this test server, so no code ran. The featured post's link and the links with an icon are Tab stops. Focusable code blocks and playground outputs have no label or role of their own (core, bogd3v/micelio#1139). Not every control was activated."
     },
     "keyboard.order": {
-      "result": "fail",
-      "cause": "core",
-      "issue": "https://github.com/bogd3v/micelio/issues/792",
-      "note": "Still at 1288a69, the same in both modes at 1280 px: on home and the specimen the fediverse widget's instance field comes after 'Pick a server on joinmastodon.org' below it, and 'Copy code' after the newsletter's Subscribe; on About the code block comes before the 'search' link above it and 'Buy me a coffee' before 'LinkedIn'. WCAG 2.4.3. The core's starter theme on the same build has the same pairs, and Cartel has no positive tabindex and no control in its slots. The issue is closed and these pairs remain. Accepted as before: the blog sidebar after the list, and the footer read column by column."
+      "result": "pass",
+      "note": "The core's order oracle on the 6 pages, 4 projects, notice shown and dismissed: it reports only, on blog at 1280, the links of the sticky side column, which it counts as header; that column is read after the list. At 1280, as measured positions, these pairs are side-by-side blocks read one after the other, which docs/theme-testing.md of the core accepts: on home 'Pick a server on joinmastodon.org' before the server field beside it, and 'Subscribe' before 'Copy code'; on About the code block before 'search' and 'topics', and 'Buy me a coffee' before 'LinkedIn' (the two About pairs: bogd3v/micelio#957, D-957-1). The footer is read column by column. Cartel changes no DOM order."
     },
     "keyboard.focus-visible": {
-      "result": "pass",
-      "note": "4660 stops: 4616 change 20 pixels or more by 3:1 with and without focus. The fixed Back to top button now has its own ring (theme.css): 2 px solid ink with a 2 px offset, 15:1 against the page on papel and 14.9:1 on tinta, 346 to 368 changed pixels; before it was the colour of the button's fill (0). Under 20 in the probe: the specimen's card links, whose ring is a 2 px outline on the card (5968 to 10808 pixels when measured on the card), and the logo cloud's image links, which show a 1 px ring in the focus colour (7.5:1 on papel, 13.4:1 on tinta) that the probe could not count because the logo track moves."
+      "result": "fail",
+      "cause": "core",
+      "issue": "https://github.com/bogd3v/micelio/issues/1135",
+      "note": "Same 48 runs as keyboard.operable; overlays, other pages unmeasured. The core fails it on the slider (bogd3v/micelio#1135): the picture link's clipped outline has at most 2 px at 3:1, none in papel; the arrows' ring, 50 % white, changes by 3:1 at most 77 px on the specimen (a circle's edge is 138), none on the Spanish article in papel (208 or more in tinta). Else arrows change as their shadow goes or, on the article at 1280 px, as they appear. The dots' ring passes on these pictures, not on a light photo. Every other stop changes by 3:1 but a specimen post row, with no ring: its frame cuts it (bogd3v/micelio#1038), under the notice or below the window. Cards pass, also where frames cut sides: the plate appears with focus; the ring's right and bottom lie on it (1.4:1 papel, 2:1 tinta by tokens), top and left on the page. Browser ring, recolored by the theme: 7.53:1 (papel), 11.61:1 (tinta) or more. At 390 px, scrolling chips and About's topics show part rings (bogd3v/micelio#1138)."
     },
     "keyboard.focus-not-hidden": {
       "result": "pass",
-      "note": "0 of 4660 stops hidden whole. Fewer than half of 15 sample points visible: the second topic card of the home guide at 390 px (3 of 15, 4 runs, in a horizontal scroller). focus-not-obscured.spec.ts and notice-room.spec.ts of the core pass for Cartel; the Back to top button folds away while the focus is elsewhere (core)."
+      "note": "focus-not-obscured.spec.ts (home, blog, article and About out from under the fixed layers at 390 px; no stop hidden by Back to top, notice shown and dismissed, at 1280 and 390) and notice-room.spec.ts (desktop projects: the footer clear of the notice at 800 and 1280 px, no room added once dismissed). And 15 sample points on each stop of 48 runs: none hidden whole. Less than half visible, at most 5 stops a run: chips and a topic card in scrolling rows and pictures of the gallery and slider."
     },
     "keyboard.skip-link": {
       "result": "pass",
-      "note": "48 of 48 runs: the first Tab stop is the skip link, Enter moves the focus into <main> and the next Tab lands inside it, notice shown and dismissed."
+      "note": "All 48 runs: the first Tab stop is the skip link, Enter moves focus into <main>, and the next Tab lands inside <main>."
     },
     "keyboard.overlays": {
       "result": "pass",
-      "note": "92 triggers (the search palette from the header and the tab bar, the menu sheet at 390 px) and 40 Ctrl+K: each opens with the keyboard with the focus inside, keeps it inside over 25 Tabs, closes with Escape and returns the focus to its trigger. The account menu was not opened (the mock has no signed-in user)."
+      "note": "In 4 projects, notice dismissed: the lightbox a gallery picture opens (a dialog named Image viewer; Tab and Shift+Tab do not reach the page, Escape closes it and returns focus to the picture); the search palette (Enter on its trigger, Escape returns focus; Ctrl+K opens and closes it); at 390 px the menu sheet from both its triggers and the tab bar's Search (the same as the lightbox); the account menu of a signed-in reader (the mock's) opens with Enter, and Escape returns focus to its toggle. Chromium only."
     },
     "screen-reader.landmarks": {
       "result": "pass",
-      "note": "48 runs: one main, one banner, one contentinfo, and every nav has a name of its own. From the DOM and axe (no violation in the theme suite), not with a screen reader."
+      "note": "axe (wcag2a to wcag22aa) of a11y.spec.ts and core-a11y.spec.ts, no violation; and a DOM probe of the 6 pages in 4 projects: one main on each, a header and a footer, and every nav with a name of its own: none unnamed and no two alike on a page. From the DOM, not with a screen reader."
     },
     "screen-reader.headings": {
       "result": "pass",
-      "note": "48 runs: one level-1 heading and no skipped level (on the specimen the copies inside its frames read as level 4; core-a11y.spec.ts passes). That the heading list reads as an outline was not judged by a person."
+      "note": "A DOM probe: one h1 and no skipped level on each of the 6 pages (the specimen's frames left out); core-a11y.spec.ts: the specimen has one level-1 heading. The axe runs use the WCAG tags, which hold no heading-order rule. That the heading list reads as an outline was not judged by a person."
     },
     "screen-reader.names": {
       "result": "not-verified",
-      "note": "A person's line, not run: the maintainer chose not to run the screen-reader lines for this version (decision of 2026-11-27). Axe finds no control without a name in the theme suite."
+      "note": "The maintainer chose not to run this line for this version (2026-12-14). Known from the keyboard walk: the focusable code blocks and playground outputs have no label or role of their own (bogd3v/micelio#1139)."
     },
     "screen-reader.announcements": {
       "result": "not-verified",
-      "note": "A person's line, not run with a screen reader: the maintainer chose not to run the screen-reader lines for this version (decision of 2026-11-27)."
+      "note": "The maintainer chose not to run this line for this version (2026-12-14)."
     },
     "screen-reader.language": {
       "result": "pass",
-      "note": "html lang is en on every page and es on the Spanish article. At 1288a69 the references of the Spanish article whose language is set to English carry lang=en on their titles (bogd3v/micelio#788 is fixed there), and the language buttons carry lang. Cartel adds no text of its own outside its i18n files."
+      "note": "axe html-has-lang and valid-lang on every page of a11y.spec.ts and the Spanish article (core-a11y.spec.ts), no violation; a DOM probe: html lang is es on the Spanish article and en on the others, with lang on the parts it lists in another language: the language switch's ES and EN buttons and, on the Spanish article, two English reference titles. Checked in the DOM, not with a screen reader."
     },
     "zoom.200": {
       "result": "pass",
-      "note": "640x400 at devicePixelRatio 2 (200 % of 1280), every page and mode, notice shown and dismissed (24 runs): scrollWidth equals clientWidth and nothing is past the edge outside a scroller."
+      "note": "640x400 at devicePixelRatio 2 (200 % of 1280), papel and tinta, the 6 pages, notice shown and dismissed: every control and text node, SVG text included, compared with the viewport and each clipping ancestor (a box that scrolls excuses only what it clips itself): 0 cut, and no page scrolls horizontally."
     },
     "zoom.reflow-320": {
       "result": "pass",
-      "note": "reflow.spec.ts of the core passes for Cartel in both modes: no page scrolls horizontally at 320 px."
+      "note": "papel and tinta at 320x640, the 6 pages, notice shown and dismissed, the same comparison: no page scrolls horizontally. Cut: only the Open menu button of the specimen's copy of the centered header (25 px past; the core's specimen frame clips it, and cartel's own header is the bar one). The specimen's pricing table is 243 px wide in a 278 px section. Also reflow.spec.ts (mobile projects)."
     },
     "zoom.text-spacing": {
       "result": "pass",
-      "note": "WCAG 1.4.12 CSS injected (line height 1.5, letter spacing 0.12 em, word spacing 0.16 em, paragraph margin 2 em) on all 48 runs: no new horizontal overflow, nothing past the edge outside a scroller and no newly clipped text. Automatic detection; overlapping text was not looked for by eye."
+      "note": "WCAG 1.4.12 CSS (line height 1.5, letter spacing .12em, word spacing .16em, paragraph margin 2em) on the 6 pages, papel and tinta at 1280 and 390 px, notice shown and dismissed, the same comparison: 0 cut and no horizontal scroll. The labels of About's diagram, measured against their boxes at 1280 and 320 px, pass them by 0.2 px at most, and read whole in the captures."
     },
     "motion.reduced": {
       "result": "pass",
-      "note": "The papel-reduced and tinta-reduced projects of the core's theme suite pass (22 tests)."
+      "note": "motion/reduced.spec.ts, papel-reduced and tinta-reduced: no animation after load and while scrolling on every page, the section pages and the specimen, and none while the theme switch, the search palette, the menu sheet and the account menu open and close. Chromium only."
     },
     "motion.forced-colors": {
-      "result": "not-verified",
-      "note": "forcedColors: active in Chromium, 28 runs and 2536 Tab stops: every stop but the specimen's card links (whose ring is on the card, not measured by the probe) shows an indicator, the Back to top button included; pressed and unpressed switches and chips differ. Not verified: nothing was looked at on a real high-contrast system or in Firefox, and text legibility and information by colour alone were not judged by eye on every page."
+      "result": "fail",
+      "cause": "core",
+      "issue": "https://github.com/bogd3v/micelio/issues/1101",
+      "note": "Selected segments and chips (the home header's @bogdev chip among them) read as solid blocks with their label hidden, and the bottom bar's current tab cannot be told from Home (bogd3v/micelio#1101). The header's current page and the search palette's active result lose their mark too (bogd3v/micelio#1154); starter does the same. The slider (bogd3v/micelio#1135): the picture link's outline has at most 4 px at 3:1, none on the other pages' pictures in papel or the specimen's in tinta. The outline of the arrows and dots reaches 3:1 over at least the control's edge on the Spanish article and, in papel, on two of the specimen's three slides; on the third in papel, and on all three in tinta, none of it reaches 3:1. Every other stop's ring reaches 3:1 somewhere, but the specimen's one post row (as in normal colors); chips are cut as in normal colors. Seen in captures of the 6 pages at 1280 and of the blog and specimen at 390. Chromium emulation, not Windows High Contrast."
     },
     "pointer.target-size": {
       "result": "pass",
-      "note": "Axe (wcag22aa, target-size): no violation in the theme suite. Own check of WCAG 2.5.8 over 2430 targets in 24 runs: the 434 smaller than 24x24 px all have no other target within 12 px of their centre. The new consent checkbox is 13 to 18 px with the nearest target 24.5 px away; slider buttons 44x44 px; slider dots 24x4 and 40x4 px, 20 and 28 px from the next target; table of contents links 38 px tall or more."
+      "note": "axe target-size (wcag22aa): no violation. Hit areas by elementFromPoint, 6 pages, papel and tinta at 1280 and 390 px, notice shown and dismissed: slider Previous and Next 44x44 px boxes, gallery picture boxes 252x132 at least, Copy code 51x39, table of contents links (opened) 413x38 at 1280 and 308x44 at 390. Under 24x24 and not meeting the 24 px circle rule of WCAG 2.5.8: only the slider dots (24x4, over the picture link) and two citation links of the Spanish article, which pass by the inline exception (display inline in a <sup> of a sentence). The other targets under 24x24 meet the rule. The dots' pass rests on 2.5.8's equivalent exception, which the checklist does not spell out: Previous and Next, on the same page, reach every slide of every slider with a pointer."
     },
     "pointer.dragging": {
       "result": "pass",
-      "note": "Spanish article with the slider (both modes, 1280 and 390 px, 4 of 4): the next and previous buttons move it with Enter and Space, the arrow keys move it, the dots are buttons and move it; nothing is draggable. Cartel adds nothing that is dragged or swiped."
+      "note": "Nothing needs dragging: the slider moves with a click on Previous or Next, which reach every slide of every slider of the specimen and the Spanish article, or on a dot, and with the arrow keys."
     }
   }
 }
