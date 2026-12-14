@@ -1,83 +1,84 @@
 {
-  "version": "0.1.1",
-  "core": "1288a69",
-  "date": "2026-11-27",
+  "version": "0.1.2",
+  "core": "598c4a4",
+  "date": "2026-12-14",
   "by": "Alejandro Ramirez Garcia",
-  "method": "micelio 1288a69 (the pin of this repository's workflows) with this repository's themes/ as of main 92aae16 plus the version 0.1.1 of themes/espora/theme.json, built with MICELIO_SPECIMEN=1 and NUXT_PUBLIC_THEME=espora, against the mock Strapi; Playwright 1.63.0, Chromium only, CDN images blocked. Every line but the two screen-reader ones was run by an agent (Claude Code), not by a person, under the supervision of the person in by: the core's theme specs (a11y, core-a11y, focus-order, focus-visible, focus-not-obscured, notice-room, reflow: 116 passed, 40 skipped; motion/reduced: 22 passed) and probe scripts over 6 pages x claro/oscuro x 1280/390 px x notice shown/dismissed, one of them on the markup core 1288a69 adds. screen-reader.names and screen-reader.announcements are not verified: the maintainer chose not to run them for this version, so the record is partial. motion.forced-colors is not verified, for the reason in its note. Nothing is copied from the 0.1.0 record.",
+  "method": "micelio 598c4a4 (the pin of this repository's workflows) with themes/ of micelio-themes main 9dafb47 plus this release's changes (espora 0.1.2), built with MICELIO_SPECIMEN=1 and NUXT_PUBLIC_THEME=espora, against the mock Strapi. An agent (Claude Code) ran 16 of the 18 lines under the supervision of the person in by: the core's theme specs and p42 probe specs in Playwright, and it read their captures for order, forced colors and diagrams. Not by a person, and no screen reader. Chromium only, claro and oscuro at 1280 and 390 px (320 px and 200 % where a note says so), production build. The two screen-reader lines were not run: the maintainer chose not to run them for this version, so there is no maintainer run and the record is partial. Nothing is copied from the 0.1.1 record.",
   "lines": {
     "keyboard.operable": {
       "result": "pass",
-      "note": "48 runs, 4692 Tab stops and 4692 visible controls: every control was a stop, the scrollable container of the specimen's diagram included. Operated by keyboard: the mode switch by Enter and Space (56 of 56), details/summary (216 of 216), topic chips (48 of 48), text fields (96 of 96), the slider by its buttons, the arrow keys and its dots (4 of 4 runs). The markup core 1288a69 adds, on the specimen (8 runs): the 4 links of the composition group and the 6 controls of the newsletter group were Tab stops in every run, and each of the 2 consent checkboxes was checked and unchecked with Space (16 of 16). The testimonials add no control: the source is the cite of the quote and the rating is text. Chromium only, no screen reader."
+      "note": "Tab walk of home, blog, article, About, specimen and the Spanish article, privacy notice shown and dismissed, claro and oscuro at 1280 and 390 px (48 runs): no visible control was left out of the walk. Operated by keyboard in all 4 projects, notice dismissed: a gallery picture opens the lightbox with Enter; the slider moves with ArrowRight, ArrowLeft, Next (Enter), Previous (Space) and a dot (Enter); Copy code copies; the Spanish article's table scrolls in its box at 320 px with the arrow keys; the first 5 <details>, 2 consent checkboxes, the theme switch. The links with an icon and the featured post's link are Tab stops. Focusable code blocks and playground outputs have no label or role of their own (core, bogd3v/micelio#1139). Not every control was activated."
     },
     "keyboard.order": {
-      "result": "fail",
-      "cause": "core",
-      "issue": "https://github.com/bogd3v/micelio/issues/792",
-      "note": "Core markup, the same pair as in the 0.1.0 record, still there on core 1288a69 (#792 is closed): on About at 1280 px, in claro and oscuro, the code block comes before the 'search' link above it and 'Buy me a coffee' before 'LinkedIn'. WCAG 2.4.3. Not seen at 390 px. The footer is read column by column on every page at 1280 px ('About' and 'Linux and open source' before the next column), accepted as in bogota.json. Everything else matched the visual order: a script that compares each Tab stop with its position on blog, article, About and the Spanish article (16 runs, 1128 stops; fixed and sticky stops left out) and focus-order.spec.ts on home and the specimen. The theme does not change the DOM order."
+      "result": "pass", "note": "The core's order oracle on home, blog, article, About, specimen and the Spanish article, claro and oscuro at 1280 and 390 px, notice shown and dismissed (48 runs): it reports nothing on home, About and the specimen, nor at 390. At 1280 on blog, article and the Spanish article every report is a stop of a sticky side column, which it treats as part of the header; as measured positions on this build, those columns are read one after the other. On About at 1280 px, as measured positions: in the open source block the code block (left) is a stop before 'search' and 'topics' (right), which start higher; in the contact block 'Buy me a coffee' (left) is a stop before 'LinkedIn' (right), which is higher. Both pairs are side-by-side columns, accepted as not a defect in bogd3v/micelio#957 (D-957-1). The theme does not change the DOM order."
     },
     "keyboard.focus-visible": {
-      "result": "pass",
-      "note": "6 pages x claro/oscuro x 1280/390 px x notice shown/dismissed, 48 runs, 4684 Tab stops: 4596 change 20 pixels or more by 3:1 with focus. Of the other 88, 34 are post rows of the specimen whose ring is drawn on the row (core-a11y.spec.ts checks it at 3:1 and passes) and 54 are on claro at 390 px with the notice shown, where the stops with no ring of the theme's own show the browser's default ring (outline-style auto): a second script (24 runs, 2350 stops) finds 244 such stops, dark at 1280 px (16.7:1 on claro, 14.7:1 on oscuro against the page) and Chrome's amber, rgb(229,151,0), at 390 px in Chromium's mobile emulation: 2.1:1 on claro, on 61 stops (inline links, captions, Back to top, references and the 2 new consent checkboxes), 14.7:1 on oscuro. The maintainer decided that the browser's default ring counts (D-BOG-16). The composition links and the newsletter fields and buttons draw the theme's 2px ring. focus-visible.spec.ts passes."
+      "result": "fail",
+      "cause": "core",
+      "issue": "https://github.com/bogd3v/micelio/issues/1135",
+      "note": "In normal colors, every Tab stop of 6 pages was measured: both modes, 1280 and 390 px, notice shown or not. The core fails this line (bogd3v/micelio#1135). The slider's picture link outline is clipped to 12 changed px at most: none at 3:1 in claro, 2 at most in oscuro. Slider arrows and dots draw no outline. Against no focus, arrows do not change by 3:1 on the specimen, nor anywhere in claro at 390. The dots' shadow does on these pictures, not on every photo. Every other outline reaches 3:1 somewhere and skip links change by 3:1, except one row: at 390 with the notice, the specimen's first post row shows no ring, hidden by frame (#1038) and notice. Claro's default ring is now #276a3f, at least 5.72:1 on its surroundings (76 stops per width, picture links aside). Claro outlines wholly under 3:1 go from 164 to 14 of 1210 at 390, 1 to 14 of 1292 at 1280 (the 14: picture links). At 390, scrolling chips and About topics show part rings (#1138). Unmeasured: overlays, other pages, signed-in."
     },
     "keyboard.focus-not-hidden": {
       "result": "pass",
-      "note": "No Tab stop of the 48 runs is hidden whole: 0 of 4684 stops have no visible sample point out of 15. Fewer than half visible, 12 stops: the second topic card of the topics scroller of home and blog at 390 px (6 of 15, and 3 of 15 for its inner link on home), in a horizontal scroller whose CSS is the core's. None of the stops of the composition and newsletter groups is hidden or less than half visible (8 runs). focus-not-obscured.spec.ts and notice-room.spec.ts pass for espora (claro and oscuro, 1280 and 390 px)."
+      "note": "focus-not-obscured.spec.ts (home, blog, article and About out from under the fixed layers at 390 px; no stop hidden by Back to top, notice shown and dismissed, at 1280 and 390) and notice-room.spec.ts (desktop projects: the footer of home, blog, article and About clear of the privacy notice at 800 and 1280 px, no room added once dismissed). And 15 sample points on each stop of the 48 runs: none hidden whole. Less than half visible, at most 5 stops a run: chips and a topic card in scrolling rows and pictures of the gallery and slider."
     },
     "keyboard.skip-link": {
       "result": "pass",
-      "note": "All 48 runs: the skip link was the first Tab stop, Enter moved the focus into main and the next Tab stayed in main (48 of 48, in two scripts); also with the privacy notice shown."
+      "note": "All 48 runs: the first Tab stop is the skip link, Enter moves focus into <main>, and the next Tab lands inside <main>."
     },
     "keyboard.overlays": {
       "result": "pass",
-      "note": "The search palette and the menu sheet (92 openings with their trigger, 5 pages x claro/oscuro x 1280/390 px x notice shown and dismissed) and Ctrl+K (40): each opened with the focus inside, kept it inside through 25 Tab and Shift+Tab, closed with Escape and, for the triggers, returned the focus to the trigger (92 of 92). Ctrl+K has no trigger to return to. The account menu was not part of this run (the mock has no signed-in user)."
+      "note": "In 4 projects, notice dismissed: the lightbox a gallery picture opens (a dialog named Image viewer; Tab and Shift+Tab do not reach the page, Escape closes it and returns focus to the picture); the search palette (Enter on its trigger, Escape returns focus; Ctrl+K opens and closes it); at 390 px the menu sheet from both its triggers and the tab bar's Search (the same as the lightbox); the account menu of a signed-in reader (the mock's) opens with Enter, and Escape returns focus to its toggle. Chromium only."
     },
     "screen-reader.landmarks": {
       "result": "pass",
-      "note": "axe (wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa) of a11y.spec.ts on every page of the suite and the Spanish article, no violation, claro and oscuro at 1280 and 390 px; and a script over 48 runs: one main, one banner, one contentinfo and every nav named, each with its own name. From the DOM, not with a screen reader."
+      "note": "axe (wcag2a to wcag22aa) of a11y.spec.ts and core-a11y.spec.ts, no violation; and a DOM probe of the 6 pages in 4 projects: one main on each, every nav with a label, a header and a footer. From the DOM, not with a screen reader."
     },
     "screen-reader.headings": {
       "result": "pass",
-      "note": "axe heading rules of the same runs, and the script: one h1 and no skipped level on every page (48 runs), the specimen's composition group included; core-a11y.spec.ts: the specimen has one h1, the frames' copies read as level 4. That the heading list reads as an outline was not judged by a person."
+      "note": "A DOM probe: one h1 and no skipped level on each of the 6 pages (the specimen's frames left out); core-a11y.spec.ts: the specimen has one level-1 heading. The axe runs use the WCAG tags, which hold no heading-order rule. That the heading list reads as an outline was not judged by a person."
     },
     "screen-reader.names": {
       "result": "not-verified",
-      "note": "The maintainer chose not to run this line with a screen reader for this version (2026-11-27, as D-BOG-14 did for 0.1.0); the agent did not run it."
+      "note": "The maintainer chose not to run this line for this version (2026-12-14). Known from the keyboard walk: the focusable code blocks and playground outputs have no label or role of their own (bogd3v/micelio#1139)."
     },
     "screen-reader.announcements": {
       "result": "not-verified",
-      "note": "The maintainer chose not to run this line with a screen reader for this version (2026-11-27, as D-BOG-14 did for 0.1.0); the agent did not run it."
+      "note": "The maintainer chose not to run this line for this version (2026-12-14)."
     },
     "screen-reader.language": {
       "result": "pass",
-      "note": "axe html-has-lang and valid-lang on every page (a11y.spec.ts, no violation) and the script: lang is en on the English pages and es on the Spanish article, which has no violation with its citations (core-a11y.spec.ts). No screen reader was used."
+      "note": "axe html-has-lang and valid-lang on every page of a11y.spec.ts and the Spanish article (core-a11y.spec.ts), no violation; a DOM probe: html lang is es on the Spanish article and en on the others, with lang on the parts it lists in another language: the language switch's ES and EN buttons and, on the Spanish article, two English reference titles. Checked in the DOM, not with a screen reader."
     },
     "zoom.200": {
       "result": "pass",
-      "note": "640 x 400 px at a device pixel ratio of 2: no horizontal overflow on 6 pages x 2 modes x notice shown and dismissed (24 runs). Checked by script, not by a person looking at each page."
+      "note": "640x400 at devicePixelRatio 2 (200 % of 1280), claro and oscuro, the 6 pages, notice shown and dismissed: every control and text node, SVG text included, compared with the viewport and each clipping ancestor (a box that scrolls excuses only what it clips itself): 0 cut, and no page scrolls horizontally."
     },
     "zoom.reflow-320": {
       "result": "pass",
-      "note": "reflow.spec.ts: home, blog, article and about do not scroll horizontally at 320 px, in claro and oscuro (mobile projects only); and a script at 320 px on the six pages, the specimen included, 12 runs, with no overflow."
+      "note": "claro and oscuro at 320x640, the 6 pages, notice shown and dismissed, the same comparison: no page scrolls horizontally. Cut: 0, apart from the Open menu button of the specimen's copy of the centered header (27.8 px past; the core's specimen frame clips it, and espora's own header is the bar one). The specimen's pricing table is 239 px wide in a 278 px section. Also reflow.spec.ts (mobile projects)."
     },
     "zoom.text-spacing": {
       "result": "pass",
-      "note": "Line height 1.5, letter spacing 0.12 em, word spacing 0.16 em and paragraph spacing 2 em injected: no new clipped text and no new horizontal overflow on 48 runs (6 pages x 2 modes x 2 viewports x notice shown and dismissed). Checked by script."
+      "note": "WCAG 1.4.12 CSS (line height 1.5, letter spacing .12em, word spacing .16em, paragraph margin 2em) on the 6 pages, claro and oscuro at 1280 and 390 px, notice shown and dismissed, the same comparison: 0 cut and no horizontal scroll. The labels of the About diagram, looked at in claro at 1280 and 320 px, stay inside their boxes."
     },
     "motion.reduced": {
       "result": "pass",
-      "note": "motion/reduced.spec.ts, claro-reduced and oscuro-reduced (22 tests): no animation after load and while scrolling on every page and the specimen, and none while the theme switch, the search palette, the menu sheet and the account menu open and close. Chromium only."
+      "note": "motion/reduced.spec.ts, claro-reduced and oscuro-reduced: no animation after load and while scrolling on every page, the section pages and the specimen, and none while the theme switch, the search palette, the menu sheet and the account menu open and close. Chromium only."
     },
     "motion.forced-colors": {
-      "result": "not-verified",
-      "note": "forcedColors: active, 48 runs, 4684 Tab stops: 4646 changed at least 3:1 in the pixels around them; the other 38 are post rows of the specimen, whose ring is drawn on the row (core-a11y.spec.ts checks it in forced colors and passes). Whether text on Highlight fills, borders, icons and information by colour alone hold up in forced colors was not judged from the Chromium emulation, as for 0.1.0: a look on a real high-contrast system is needed."
+      "result": "fail",
+      "cause": "core",
+      "issue": "https://github.com/bogd3v/micelio/issues/1101",
+      "note": "Selected segments and the selected chip read as solid blocks with their label hidden, and the current tab of the bottom bar cannot be told from the Home tab (seen in captures of espora's blog and specimen in claro and oscuro; bogd3v/micelio#1101, which reproduces both with starter). The slider (bogd3v/micelio#1135): the picture link's clipped outline has at most 4 px at 3:1, and none on the other pages' pictures in claro or the specimen's in oscuro. The dots' outline reaches 3:1 on every page in claro, and in oscuro on every page but the specimen, where dots and arrows reach 1.78:1 at most. Every other stop's ring reaches 3:1 somewhere, except the specimen's first post row at 390 px with the notice shown (no outline pixel, as in normal colors); chips are cut as in normal colors. Chromium emulation, not Windows High Contrast."
     },
     "pointer.target-size": {
       "result": "pass",
-      "note": "axe wcag22aa target-size: no violation in the runs of a11y.spec.ts. By script on all 48 runs: 4568 controls, 1060 under 24 px, none of them without room (a 24 px circle on each touches no other target); the slider buttons are 44 x 44 px. The new consent checkboxes are 13 x 13 px inside a label that toggles them (788 x 20 and 546 x 20 px at 1280, 308 x 40 and 258 x 60 px at 390) and have room. Not checked by hand beyond the script."
+      "note": "axe target-size (wcag22aa): no violation. Hit areas by elementFromPoint, 6 pages, claro and oscuro at 1280 and 390 px, notice shown and dismissed: slider Previous and Next 44x44 px boxes, gallery picture boxes 252x132 at least, Copy code 51x39, table of contents links 245x38 at 1280 and 308x44 at 390. Under 24x24 and not meeting the 24 px circle rule of WCAG 2.5.8: only the slider dots (24x4, over the picture link) and two citation links of the Spanish article, which pass by the inline exception (display inline in a <sup> of a sentence). The other targets under 24x24 meet the rule. The dots' pass rests on 2.5.8's equivalent exception, which the checklist does not spell out: Previous and Next, on the same page, reach every slide of every slider with a pointer."
     },
     "pointer.dragging": {
       "result": "pass",
-      "note": "The slider of the Spanish article (4 runs: 2 modes x 2 viewports): previous and next buttons of 44 x 44 px (Enter and Space), the arrow keys and the dots change the slide; no draggable element."
+      "note": "Nothing needs dragging: the slider moves with a click on Previous or Next, which reach every slide of every slider of the specimen and the Spanish article, or on a dot, and with the arrow keys."
     }
   }
 }
