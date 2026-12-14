@@ -30,13 +30,13 @@
 }
 
 /* Frames: media sit in a hairline with two corner marks */
-:is(.myc-section-inner, [data-section="gallery"] .myc-section-item, [data-section="scene"] .myc-section-inner > *) > .myc-section-media {
+:is(.myc-section-inner, [data-section="gallery"] *, [data-section="scene"] .myc-section-inner > *) > .myc-section-media {
     position: relative;
     border: 1px solid var(--line);
 }
 
-:is(.myc-section-inner, [data-section="gallery"] .myc-section-item, [data-section="scene"] .myc-section-inner > *) > .myc-section-media::before,
-:is(.myc-section-inner, [data-section="gallery"] .myc-section-item, [data-section="scene"] .myc-section-inner > *) > .myc-section-media::after {
+:is(.myc-section-inner, [data-section="gallery"] *, [data-section="scene"] .myc-section-inner > *) > .myc-section-media::before,
+:is(.myc-section-inner, [data-section="gallery"] *, [data-section="scene"] .myc-section-inner > *) > .myc-section-media::after {
     content: "";
     position: absolute;
     z-index: 1;
@@ -45,14 +45,14 @@
     pointer-events: none;
 }
 
-:is(.myc-section-inner, [data-section="gallery"] .myc-section-item, [data-section="scene"] .myc-section-inner > *) > .myc-section-media::before {
+:is(.myc-section-inner, [data-section="gallery"] *, [data-section="scene"] .myc-section-inner > *) > .myc-section-media::before {
     top: 0;
     left: 0;
     border-top: 2px solid var(--link);
     border-left: 2px solid var(--link);
 }
 
-:is(.myc-section-inner, [data-section="gallery"] .myc-section-item, [data-section="scene"] .myc-section-inner > *) > .myc-section-media::after {
+:is(.myc-section-inner, [data-section="gallery"] *, [data-section="scene"] .myc-section-inner > *) > .myc-section-media::after {
     right: 0;
     bottom: 0;
     border-right: 2px solid var(--link);
@@ -224,11 +224,10 @@
     font-family: var(--font-mono);
 }
 
-/* Narrow screens: tighter cells that wrap between words, not inside them */
+/* Narrow screens: tighter cells and buttons; with the core's wrapping a long word may break inside, so the table fits 320 px */
 @media (max-width: 699px) {
     [data-section="pricing"][data-variant="table"] :is(th, td) {
         padding: var(--space-3) var(--space-2);
-        overflow-wrap: break-word;
     }
 
     [data-section="pricing"][data-variant="table"] .myc-btn {
