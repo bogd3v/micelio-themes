@@ -80,6 +80,13 @@
     }
 }
 
+/* The floating button is filled with the focus ink, so its ring stands off it. No color here: the rule above gives it, and the core Highlight in forced colors */
+.myc-back-to-top:focus-visible {
+    outline-style: solid;
+    outline-width: 2px;
+    outline-offset: 2px;
+}
+
 /* The masthead: a hairline over the nameplate, a double rule under the folio line */
 .myc-header {
     background: var(--surface);
@@ -244,16 +251,18 @@
     outline: 1px solid var(--line);
 }
 
-/* Photographs are printed in the key plate */
+/* Photographs are printed in the key plate. A gallery's slider draws its pictures in a figure, not in a section's media */
 .myc-card-media img,
 .myc-article-cover img,
-.myc-section-media img {
+.myc-section-media img,
+[data-section="gallery"] .myc-fig-media img {
     filter: grayscale(1) contrast(1.06);
 }
 
 [data-scheme="dark"] .myc-card-media img,
 [data-scheme="dark"] .myc-article-cover img,
-[data-scheme="dark"] .myc-section-media img {
+[data-scheme="dark"] .myc-section-media img,
+[data-scheme="dark"] [data-section="gallery"] .myc-fig-media img {
     filter: grayscale(1) brightness(0.85);
 }
 
@@ -499,6 +508,11 @@ blockquote.myc-quote {
     .myc-card-media img,
     .myc-article-cover img,
     .myc-section-media img,
+    [data-section="gallery"] .myc-fig-media img,
+    [data-scheme="dark"] .myc-card-media img,
+    [data-scheme="dark"] .myc-article-cover img,
+    [data-scheme="dark"] .myc-section-media img,
+    [data-scheme="dark"] [data-section="gallery"] .myc-fig-media img,
     .myc-avatar {
         filter: none;
     }
