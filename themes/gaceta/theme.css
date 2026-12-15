@@ -251,6 +251,11 @@
     outline: 1px solid var(--line);
 }
 
+/* A focused figure (the gallery's slider) draws its ring where the media's hairline is: the hairline would cover it */
+.myc-fig:focus-visible .myc-fig-media {
+    outline: none;
+}
+
 /* Photographs are printed in the key plate. A gallery's slider draws its pictures in a figure, not in a section's media */
 .myc-card-media img,
 .myc-article-cover img,
