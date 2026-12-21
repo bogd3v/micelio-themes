@@ -1,6 +1,6 @@
 # Third-party material
 
-Material in this repository that is not under the repository's own license (AGPL-3.0-only, `LICENSE`). Each file keeps its license text next to it or in `LICENSES/`, and `REUSE.toml` annotates it. The same entries are in `THIRD-PARTY.md` of [bogd3v/micelio](https://github.com/bogd3v/micelio), where Bogotá lived until it moved here.
+Material in this repository that is not under the repository's own license (AGPL-3.0-only, `LICENSE`). Each file keeps its license text next to it or in `LICENSES/`, and `REUSE.toml` annotates it.
 
 ## Fonts
 
