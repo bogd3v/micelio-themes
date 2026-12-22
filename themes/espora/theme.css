@@ -122,6 +122,87 @@
     color: var(--accent);
 }
 
+/* The blog list: rows of date, text and category, from 768px on one line */
+[data-layout="list"] .myc-post-rows {
+    border-top-color: var(--line);
+}
+
+[data-layout="list"] .myc-post-row-date {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 20px;
+}
+
+[data-layout="list"] .myc-post-row-title {
+    font: var(--text-heading-2);
+}
+
+[data-layout="list"] .myc-post-row-excerpt {
+    font-size: 16px;
+    line-height: 26px;
+}
+
+@media (min-width: 768px) {
+    [data-layout="list"] .myc-post-row {
+        grid-template-columns: 120px minmax(0, 1fr) fit-content(33%);
+        align-items: center;
+    }
+
+    [data-layout="list"] .myc-post-row-meta {
+        grid-column: 3;
+    }
+}
+
+/* The footer: the mark, the menu and the social links in one row; the legal line under it, with no line between them */
+.myc-foot[data-layout="minimal"] .myc-foot-nav .myc-foot-link,
+.myc-foot[data-layout="minimal"] .myc-foot-soc {
+    font: var(--text-body-s);
+}
+
+.myc-foot[data-layout="minimal"] .myc-foot-credits {
+    border-top: 0;
+    font: var(--text-meta);
+    text-transform: none;
+}
+
+.myc-foot[data-layout="minimal"] .myc-foot-source {
+    color: var(--accent);
+}
+
+.myc-foot[data-layout="minimal"] .myc-foot-source:hover {
+    color: var(--ink);
+}
+
+/* The subscriptions sit together at the end of the legal line. The empty alternative keeps the dot out of the links' names */
+@media (min-width: 768px) {
+    /* One column per link, so they never part: the legal text wraps before them */
+    .myc-foot[data-layout="minimal"] .myc-foot-credits {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
+        align-items: baseline;
+        column-gap: 0;
+    }
+
+    .myc-foot[data-layout="minimal"] .myc-foot-legal {
+        margin-inline-end: var(--space-6);
+    }
+
+    .myc-foot[data-layout="minimal"] .myc-foot-credits .myc-foot-link ~ .myc-foot-link::before {
+        content: " · ";
+        content: " · " / "";
+        white-space: pre;
+        /* The dot is a flex item of its link: without this the link's gap follows it */
+        margin-inline-end: calc(-1 * var(--space-2));
+    }
+
+    /* The dot before the source link is the line's text, not the link's */
+    .myc-foot[data-layout="minimal"] .myc-foot-source::before {
+        color: var(--ink-muted);
+    }
+}
+
 /* Motion only for people who have not asked for less (ADR 0005, section 10) */
 @media (prefers-reduced-motion: no-preference) {
     .myc-card,

@@ -3,7 +3,7 @@
   "contract": "2.1",
   "id": "espora",
   "name": "Espora",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "AGPL-3.0-only",
   "modes": [
     {
@@ -35,9 +35,9 @@
   "layout": {
     "header": "bar",
     "home": "showcase",
-    "postList": "grid",
+    "postList": "list",
     "article": "aside",
-    "footer": "columns"
+    "footer": "minimal"
   },
   "color": {
     "note": "Five primitives come from the Micelio logo (bosque, musgo, musgo-hondo, liquen, espora). The roles invert between modes as the logo does: a firm origin in ink, a living network in accent.",

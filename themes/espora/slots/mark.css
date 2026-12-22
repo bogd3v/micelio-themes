@@ -36,7 +36,7 @@
 }
 
 .espora-mark-footer .espora-mark-name {
-    font: var(--text-heading-1);
+    font: var(--text-heading-3);
 }
 
 /* At 320px the header row is wider than the page: the name gives way before the buttons do (WCAG 1.4.10) */

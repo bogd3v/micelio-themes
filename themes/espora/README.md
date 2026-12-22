@@ -3,9 +3,9 @@
 The official theme of Micelio. Its colors come from the Micelio logo: a firm origin in ink (`bosque` on `espora`, inverted in the dark mode) and a living network in the accent (`musgo-hondo` in light, `liquen` in dark).
 
 - **Modes:** `claro` (the default) and `oscuro`.
-- **Layout:** `bar` header, `showcase` home, `grid` post list, `aside` article, `columns` footer.
+- **Layout:** `bar` header, `showcase` home, `list` post list, `aside` article, `minimal` footer.
 - **Fonts:** Bricolage Grotesque for titles and Archivo for text; code uses the system monospace.
-- **Slots:** `ThemeMark` (the Micelio symbol in one ink and the site name), `ThemeHero` (the network grown from its origin), `ThemeIllustration` (a small colony per category), `ThemeDivider` (a thread across the footer) and `ThemeProgressMarker` (a node on the reading bar). All are static.
+- **Slots:** `ThemeMark` (the Micelio symbol in one ink and the site name), `ThemeHero` (the network grown from its origin), `ThemeIllustration` (a small colony per category) and `ThemeProgressMarker` (a node on the reading bar). All are static.
 
 `ThemeMark` draws the Micelio symbol. No trademark rights are granted with it: a site that is not Micelio replaces the slot with its own mark (see the trademark policy linked from `THIRD-PARTY.md`).
 
