@@ -5,11 +5,12 @@ name: Admission
 # with the other workflows. Baselines are read from __screenshots__/<id>/ and the accessibility record from accessibility/<id>.json.
 # Each theme is admitted from its own folder, as publish.yml does: a build that holds every theme of the repository compiles the slots of
 # the others in as chunks loaded on demand, and their entries count against the JavaScript budget of a theme that never ships with them.
-# Which themes (scripts/ci/changed-themes.sh): those with a change under themes/<id>/ or __screenshots__/<id>/, or in accessibility/<id>.json;
+# Which themes (scripts/ci/changed-themes.sh): those with a change under themes/<id>/, __screenshots__/<id>/ or test/<id>/, or in accessibility/<id>.json;
 # every theme when a file under .github/workflows/ changes, and on a run by hand; none otherwise. A new push cancels the run before it of the
 # same pull request.
+# `Slot tests (bogota)` runs the tests of test/bogota/ inside a checkout of the core at the same pin, when the list has `bogota`.
 # `Admission` is the one status that gives this workflow's verdict on every pull request: one verdict over the admitted themes, under a
-# name that holds no theme.
+# name that holds no theme; the slot tests count in it too.
 on:
   pull_request:
     branches: [main]
@@ -30,6 +31,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       ids: ${{ steps.list.outputs.ids }}
+      core-pin: ${{ steps.pin.outputs.ref }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,6 +51,14 @@ jobs:
           ids="$(scripts/ci/changed-themes.sh "${base}" HEAD)"
           echo "ids=${ids}"
           echo "ids=${ids}" >> "${GITHUB_OUTPUT}"
+      # The job `slots` cannot take it from the job `admission`: a called workflow's `with` is not readable from another job
+      - name: Read the core's pin
+        id: pin
+        run: |
+          ref="$(sed -n 's/^      core-ref:[[:space:]]*\([^ ]*\).*/\1/p' .github/workflows/admission.yml)"
+          # An empty ref would check out the default branch of the core
+          if [ -z "${ref}" ]; then echo "::error::no core-ref in admission.yml"; exit 1; fi
+          echo "ref=${ref}" >> "${GITHUB_OUTPUT}"
 
   admission:
     name: admission (${{ matrix.theme }})
@@ -67,10 +77,43 @@ jobs:
     permissions:
       contents: read
 
+  # The markup of `bogota`'s slots and its messages (test/bogota/), which the admission does not assert. The core's Nuxt and test tools
+  # run them: this repository has no package.json
+  slots:
+    name: Slot tests (bogota)
+    needs: themes
+    if: contains(fromJSON(needs.themes.outputs.ids), 'bogota')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout the core
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: bogd3v/micelio
+          ref: ${{ needs.themes.outputs.core-pin }}
+          persist-credentials: false
+      # A copy inside the core, not a link: Node resolves a link to its real folder, outside the core's node_modules
+      - name: Checkout the themes
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: theme-source
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Test the slots
+        run: npx vitest run -c theme-source/test/bogota/vitest.config.ts --reporter=verbose
+
   # One name for the ruleset to require. It always runs: a skipped job counts as passed for a required check.
   verdict:
     name: Admission
-    needs: [themes, admission]
+    needs: [themes, admission, slots]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -81,12 +124,20 @@ jobs:
           THEMES: ${{ needs.themes.result }}
           IDS: ${{ needs.themes.outputs.ids }}
           ADMISSION: ${{ needs.admission.result }}
+          SLOTS: ${{ needs.slots.result }}
         run: |
-          echo "themes: ${THEMES} ${IDS}, admission: ${ADMISSION}"
+          echo "themes: ${THEMES} ${IDS}, admission: ${ADMISSION}, slot tests: ${SLOTS}"
           # With the empty list the matrix is skipped; with a list, only success of every admission passes
           expected=success
           if [ "${IDS}" = "[]" ]; then expected=skipped; fi
           if [ "${THEMES}" != "success" ] || [ "${ADMISSION}" != "${expected}" ]; then
             echo "::error::the admission of at least one theme did not pass"
+            exit 1
+          fi
+          # The slot tests run when the list has `bogota`, and are skipped when it does not
+          expected=skipped
+          if [[ "${IDS}" == *'"bogota"'* ]]; then expected=success; fi
+          if [ "${SLOTS}" != "${expected}" ]; then
+            echo "::error::the slot tests of bogota did not pass"
             exit 1
           fi
