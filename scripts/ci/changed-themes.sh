@@ -4,7 +4,7 @@
 #   changed-themes.sh [<base> [<head>]]      head defaults to HEAD
 #
 # The ids are those of <head> (a folder of themes/ with a theme.json) that the changes of <base>...<head> name: a file under
-# themes/<id>/ or __screenshots__/<id>/, or accessibility/<id>.json. Every id when a file under .github/workflows/ changed (the
+# themes/<id>/, __screenshots__/<id>/ or test/<id>/, or accessibility/<id>.json. Every id when a file under .github/workflows/ changed (the
 # core pin lives there) or when <base> is absent or empty. Anything git cannot answer is an error, never the empty list.
 set -euo pipefail
 export LC_ALL=C
@@ -22,6 +22,7 @@ if [ -n "${base}" ]; then
     named="$(sed -n \
       -e 's|^themes/\([^/]*\)/.*|\1|p' \
       -e 's|^__screenshots__/\([^/]*\)/.*|\1|p' \
+      -e 's|^test/\([^/]*\)/.*|\1|p' \
       -e 's|^accessibility/\([^/]*\)\.json$|\1|p' <<<"${changed}")"
     # Only the themes of <head>: a deleted one is not admitted. Status 1 of grep is "none of them"
     ids="$(grep -Fx -f <(printf '%s\n' "${named}") <<<"${ids}" || [ "$?" -eq 1 ])"

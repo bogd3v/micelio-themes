@@ -55,6 +55,7 @@ case_of() { # name expected command: the command changes a branch of main
 }
 
 case_of 'a theme file' '["gaceta"]' 'echo x >>themes/gaceta/theme.json'
+case_of 'a test of a theme' '["bogota"]' 'mkdir -p test/bogota; echo x >test/bogota/a.test.ts'
 case_of 'an accessibility record' '["espora"]' 'echo x >>accessibility/espora.json'
 case_of 'the README' '[]' 'echo x >>README.md'
 case_of 'a workflow' "${all}" 'echo x >>.github/workflows/admission.yml'
@@ -104,19 +105,37 @@ selected() { # event: the list the `themes` job puts in its output, run as GitHu
 check 'the themes job on a pull request' '["gaceta"]' "$(selected pull_request)"
 check 'the themes job by hand' "${all}" "$(selected workflow_dispatch)"
 
-verdict() { # themes-result ids admission-result: the exit code of the `Admission` job
-  THEMES="$1" IDS="$2" ADMISSION="$3" bash -e -c "$(step 'Every theme was admitted')" >/dev/null 2>&1
+# The pin the job `slots` checks out is the one the `uses:` line of the same file names
+pin() { # folder: the output of the step that reads the core's pin, run from that folder
+  local script_of_step
+  script_of_step="$(step "Read the core's pin")"
+  if [ -z "${script_of_step}" ]; then echo 'no such step'; return; fi
+  : >"${work}/output"
+  (cd "$1" && GITHUB_OUTPUT="${work}/output" bash -e -c "${script_of_step}") >/dev/null 2>&1 || { echo "exit $?"; return; }
+  sed -n 's/^ref=//p' "${work}/output"
+}
+
+check "the pin of the slot tests" "$(sed -n 's|.*/theme-admission\.yml@\([^ ]*\).*|\1|p' "${workflow}")" "$(pin "${repo}")"
+check 'no pin to read' 'exit 1' "$(pin "${fixture}")"
+
+verdict() { # themes-result ids admission-result slots-result: the exit code of the `Admission` job
+  THEMES="$1" IDS="$2" ADMISSION="$3" SLOTS="$4" bash -e -c "$(step 'Every theme was admitted')" >/dev/null 2>&1
   echo "$?"
 }
 
-check 'Admission: every admission passed' 0 "$(verdict success '["gaceta"]' success)"
-check 'Admission: nothing to admit' 0 "$(verdict success '[]' skipped)"
-check 'Admission: a failed admission' 1 "$(verdict success '["gaceta"]' failure)"
-check 'Admission: a cancelled admission' 1 "$(verdict success '["gaceta"]' cancelled)"
-check 'Admission: a list whose admissions were skipped' 1 "$(verdict success '["gaceta"]' skipped)"
-check 'Admission: a failed list' 1 "$(verdict failure '' skipped)"
-check 'Admission: a cancelled list' 1 "$(verdict cancelled '' skipped)"
-check 'Admission: a failed list that printed no theme' 1 "$(verdict failure '[]' skipped)"
+check 'Admission: every admission passed' 0 "$(verdict success '["gaceta"]' success skipped)"
+check 'Admission: nothing to admit' 0 "$(verdict success '[]' skipped skipped)"
+check 'Admission: a failed admission' 1 "$(verdict success '["gaceta"]' failure skipped)"
+check 'Admission: a cancelled admission' 1 "$(verdict success '["gaceta"]' cancelled skipped)"
+check 'Admission: a list whose admissions were skipped' 1 "$(verdict success '["gaceta"]' skipped skipped)"
+check 'Admission: a failed list' 1 "$(verdict failure '' skipped skipped)"
+check 'Admission: a cancelled list' 1 "$(verdict cancelled '' skipped skipped)"
+check 'Admission: a failed list that printed no theme' 1 "$(verdict failure '[]' skipped skipped)"
+check 'Admission: passed slot tests' 0 "$(verdict success '["bogota"]' success success)"
+check 'Admission: failed slot tests' 1 "$(verdict success '["bogota"]' success failure)"
+check 'Admission: slot tests skipped with bogota in the list' 1 "$(verdict success '["bogota"]' success skipped)"
+check 'Admission: slot tests skipped without bogota' 0 "$(verdict success '["gaceta"]' success skipped)"
+check 'Admission: cancelled slot tests' 1 "$(verdict success '["bogota"]' success cancelled)"
 
 holds() { # name line: admission.yml holds the line, whole
   if grep -qxF "$2" "${workflow}"; then check "$1" yes yes; else check "$1" yes no; fi
@@ -126,6 +145,11 @@ holds 'the matrix does not run for the empty list' "    if: needs.themes.outputs
 holds 'the matrix takes the list' "        theme: \${{ fromJSON(needs.themes.outputs.ids) }}"
 holds 'one concurrency group per pull request' "  group: \${{ github.workflow }}-\${{ github.event.pull_request.number || github.run_id }}"
 holds 'a new push cancels the run before it' '  cancel-in-progress: true'
+holds 'the slot tests run when bogota is listed' "    if: contains(fromJSON(needs.themes.outputs.ids), 'bogota')"
+holds 'the themes job gives the pin' "      core-pin: \${{ steps.pin.outputs.ref }}"
+holds 'the slot tests check out that pin' "          ref: \${{ needs.themes.outputs.core-pin }}"
+holds 'the verdict waits for the slot tests' '    needs: [themes, admission, slots]'
+holds 'the verdict reads the result of the slot tests' "          SLOTS: \${{ needs.slots.result }}"
 
 echo "${passed} passed, ${failed} failed"
 [ "${failed}" -eq 0 ]
