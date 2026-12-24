@@ -10,6 +10,12 @@ html {
     [data-theme="dia"] :focus-visible:not(:target) {
         outline-color: var(--focus);
     }
+
+    /* Back to top is filled with the link color, which is the focus color too: Chrome's ring in that color joins the fill, so this one stands apart from it (WCAG 2.4.7) */
+    [data-theme="dia"] .myc-back-to-top:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+    }
 }
 
 /* About diagram: in JetBrains Mono at the core's .08em "OTHER AP NETWORKS" is wider than its box; this spacing fits it and keeps the size */

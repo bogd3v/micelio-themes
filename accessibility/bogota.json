@@ -1,9 +1,9 @@
 {
   "version": "1.0.5",
   "core": "a7dcc86",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "by": "Alejandro Ramirez Garcia",
-  "method": "micelio a7dcc86 (the pin of this repository's workflows) with themes/bogota of micelio-themes main c339958 plus this version's changes (bogota 1.0.5), built with MICELIO_SPECIMEN=1 and NUXT_PUBLIC_THEME=bogota, production build, against the mock Strapi. The 16 lines other than screen-reader names and announcements were run by an agent (Claude Code), not by a person, under the supervision of the person in by, with the core's theme specs (npm run test:theme: 771 passed, 47 skipped), Playwright probe scripts and captures the agent looked at. Home, blog, article, about, specimen and the Spanish article, noche and dia at 1280 and 390 px. Chromium of the Playwright 1.63.0 image (Firefox too in the specs' apis-off runs). No screen reader, no real high-contrast system. Nothing is copied from the 1.0.4 record.",
+  "method": "micelio a7dcc86 with themes/bogota of micelio-themes main c339958 plus this version's changes (bogota 1.0.5), built with MICELIO_SPECIMEN=1 and NUXT_PUBLIC_THEME=bogota, production build, against the mock Strapi. The 16 lines other than screen-reader names and announcements were run by an agent (Claude Code), not by a person, under the supervision of the person in by, with the core's theme specs (npm run test:theme: 771 passed, 47 skipped), Playwright probe scripts and captures the agent looked at. Home, blog, article, about, specimen and the Spanish article, noche and dia at 1280 and 390 px. Chromium of the Playwright 1.63.0 image (Firefox too in the specs' apis-off runs). No screen reader, no real high-contrast system. After this version's two focus ring fixes, the specs, Tab walks, ring probes and forced-colors captures ran again on the final build; the rest ran before those rules, which act only on focus. Nothing is copied from the 1.0.4 record.",
   "lines": {
     "keyboard.operable": {
       "result": "pass",
@@ -17,7 +17,7 @@
       "result": "fail",
       "cause": "core",
       "issue": "https://github.com/bogd3v/micelio/issues/1038",
-      "note": "Tab walks of 48 runs, normal and forced colors. Fail: the specimen's frames cut the rings of card and row links (bogd3v/micelio#1038). What shows depends on where the page stops, which the privacy notice changes. Notice dismissed: at 1280 px the first post row shows no ring, and at 390 px two cards show one side (696 px). Notice shown: at 390 px four cards show only their bottom side and a fifth none; at 1280 px one only its right side. With the frames' clip removed, each shows at least three sides. Other framed rows and cards lose sides but keep at least half a perimeter. Part of a ring at 390 px (bogd3v/micelio#1138): topic chips in scrolling rows and the About topics row. The slider's link, arrows and dots show their focus (the core's 3:1 spec passes; #1135 closed). Logo, badge, title, hero and support links change pixels by 3:1 on every stop. Not measured: inside overlays, other pages, signed in."
+      "note": "Tab walks of 48 runs, normal and forced colors. Fail: the specimen's frames cut the rings of its card and row links (bogd3v/micelio#1038). Of 35 framed ones, under half of a 2 px ring shows for 6 at 1280 px with the notice dismissed (8 shown) and 10 at 390 px (8 shown); none of it for one post row at 1280 px (dismissed) and one card at 390 px (shown). Unclipped, these show three sides or more, except that post row, which runs below the window. Part of a ring at 390 px (bogd3v/micelio#1138): topic chips in scrolling rows and the About topics row. Overlays (menu, search, lightbox, signed out and in; account menu): buttons, links and checkboxes show rings (segmented buttons on three sides); the search palette's field has none outside forced colors, only its caret: it is the core's (.myc-palette-input, outline: none; bogd3v/micelio#1233). Back to top (dia) and the home landscape (390 px) show 2 px rings. Slider: the core's 3:1 spec passes. Not measured: other pages, signed-in pages."
     },
     "keyboard.focus-not-hidden": {
       "result": "pass",
