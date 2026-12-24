@@ -1,85 +1,85 @@
 {
-  "version": "1.0.4",
-  "core": "598c4a4",
-  "date": "2026-12-12",
+  "version": "1.0.5",
+  "core": "a7dcc86",
+  "date": "2026-12-23",
   "by": "Alejandro Ramirez Garcia",
-  "method": "micelio 598c4a4 (the pin of this repository's workflows) with themes/ of micelio-themes main 020bef4 plus this release's changes (bogota 1.0.4), built with MICELIO_SPECIMEN=1 and NUXT_PUBLIC_THEME=bogota, against the mock Strapi. 16 lines were run by an agent (Claude Code) under the supervision of the person in by, with Playwright: the core's theme specs and p41 probe specs. Not by a person with a screen reader. Chromium only, noche and dia at 1280 and 390 px (320 px and 200 % where a note says so), production build. The two screen-reader lines were not run: the maintainer chose not to run them for this version, so there is no maintainer run and the record is partial. Nothing is copied from the 1.0.3 record.",
+  "method": "micelio a7dcc86 (the pin of this repository's workflows) with themes/bogota of micelio-themes main c339958 plus this version's changes (bogota 1.0.5), built with MICELIO_SPECIMEN=1 and NUXT_PUBLIC_THEME=bogota, production build, against the mock Strapi. The 16 lines other than screen-reader names and announcements were run by an agent (Claude Code), not by a person, under the supervision of the person in by, with the core's theme specs (npm run test:theme: 771 passed, 47 skipped), Playwright probe scripts and captures the agent looked at. Home, blog, article, about, specimen and the Spanish article, noche and dia at 1280 and 390 px. Chromium of the Playwright 1.63.0 image (Firefox too in the specs' apis-off runs). No screen reader, no real high-contrast system. Nothing is copied from the 1.0.4 record.",
   "lines": {
     "keyboard.operable": {
       "result": "pass",
-      "note": "Tab walk of home, blog, article, about, specimen and the Spanish article, privacy notice shown and dismissed, noche and dia at 1280 and 390 px (48 runs). Operated by keyboard in all 4 projects: the gallery's picture link opens the lightbox with Enter; the slider moves with ArrowRight, ArrowLeft, Next (Enter), Previous (Space) and a dot (Enter); Copy code copies; the Spanish article's table scrolls in its box at 320 px with the arrow keys; 5 <details>, 2 consent checkboxes, the theme switch. The links with an icon and the featured post's link are Tab stops. Named by their text or label, except focusable code blocks and playground outputs on home, article, about, specimen and the Spanish article: they have no label or role of their own (core, bogd3v/micelio#1139; per it, Chromium names them by their whole text, role generic). Not every control was activated."
+      "note": "48 runs (6 pages x noche/dia x 1280/390 px x notice shown/dismissed): 5076 visible controls, 5076 reached by Tab. Operated by keyboard at both widths: theme switch (in the menu sheet at 390), topic chips, sort select, search field, checkboxes, text fields, details, table of contents, Copy code, the slider (buttons, arrow keys, dot), the lightbox; and at 320 px the table box, with the arrows. Enter on a SQL example's Run button starts it; its output was not checked, the runtime failing to load on the test server. Enter also takes the numbered grid's title link and badge link (new at this pin), the logo links of both clouds, the hero actions and the support card button. The hero badge (new) and a badge with no URL are text. Other links and buttons were not each activated. Focusable code blocks and playground outputs have no role or label of their own (bogd3v/micelio#1139)."
     },
     "keyboard.order": {
-      "result": "not-verified",
-      "note": "The Tab-order oracle of the core (focus fixture tabStops and orderDepartures, scrolled 400 px, notice shown) found no departure on home, about and the specimen, nor on blog, article and the Spanish article at 390 px, in noche and dia. At 1280 px on blog, article and the Spanish article it reports the sticky side columns (table of contents, share buttons, RSS and fediverse links, and on the blog two post links of the aside) as departures, because it treats every sticky stop as a header and expects it before the page's first stop. Whether those are real order problems was not judged."
+      "result": "pass",
+      "note": "The core's order oracle, scrolled 400 px, 48 runs: no departure on home, about and specimen, nor on any page at 390 px. It reports departures on blog, article and the Spanish article at 1280 px (12 runs) because it reads every sticky stop as a header. Run again with only the skip links and the header as such, on those three pages: 0 departures in 24 runs. The agent judged from the list of stops (noche, notice dismissed) that the side columns (table of contents, share buttons, RSS and post links) are each read whole beside the main column, which keeps the meaning. That is a judgement, not a person's check."
     },
     "keyboard.focus-visible": {
       "result": "fail",
       "cause": "core",
-      "issue": "https://github.com/bogd3v/micelio/issues/1135",
-      "note": "Every Tab stop of home, blog, article, about, specimen, Spanish article, noche and dia, 1280 and 390 px, notice shown and dismissed, normal and forced colors. Fail (core, bogd3v/micelio#1135): the slider's picture link (12 px change, ring clipped by the frame), arrows (at most 2.62:1 on the specimen) and dots; in forced noche on the specimen, arrows and dots 0 px at 3:1; dots on a light photo too (#1135, not tried here). A theme rule tried for the link missed 3:1 on some photos. No ring as tabbed, specimen only, clipped by its frames (core, bogd3v/micelio#1038): the first post row link at 1280, a second copy of one card at 390. Part of the ring at 390 (bogd3v/micelio#1138): chips show only side bars (core); the About topics row loses its sides (core); notice shown, also its top, under the header (bogota's 450 px row). Outside the slider both color settings agree; the rest change by 3:1 at least as many pixels as width plus height. Not measured: overlays, other pages, signed-in."
+      "issue": "https://github.com/bogd3v/micelio/issues/1038",
+      "note": "Tab walks of 48 runs, normal and forced colors. Fail: the specimen's frames cut the rings of card and row links (bogd3v/micelio#1038). What shows depends on where the page stops, which the privacy notice changes. Notice dismissed: at 1280 px the first post row shows no ring, and at 390 px two cards show one side (696 px). Notice shown: at 390 px four cards show only their bottom side and a fifth none; at 1280 px one only its right side. With the frames' clip removed, each shows at least three sides. Other framed rows and cards lose sides but keep at least half a perimeter. Part of a ring at 390 px (bogd3v/micelio#1138): topic chips in scrolling rows and the About topics row. The slider's link, arrows and dots show their focus (the core's 3:1 spec passes; #1135 closed). Logo, badge, title, hero and support links change pixels by 3:1 on every stop. Not measured: inside overlays, other pages, signed in."
     },
     "keyboard.focus-not-hidden": {
       "result": "pass",
-      "note": "focus-not-obscured.spec.ts (home, blog, article, about, and no stop hidden by Back to top, notice shown and dismissed) and notice-room.spec.ts (the end of each page clear of the privacy notice at 800 and 1280 px, and no room added once dismissed); noche and dia at 1280 and 390 px. Run again on 598c4a4 for this record."
+      "note": "48 runs, 5076 stops: none with all 15 sample points hidden. Less than half visible (28 stops at 390 px): a topic card of the scrolling row on home (3 of 15) and picture links of the galleries' sliders (7 of 15). focus-not-obscured.spec.ts and notice-room.spec.ts pass. Also none hidden in forced colors. Signed out; stops inside overlays were not measured."
     },
     "keyboard.skip-link": {
       "result": "pass",
-      "note": "All 48 runs (6 pages x noche/dia x 1280/390 px x notice shown/dismissed): the first Tab stop is the skip link, Enter moves focus into <main>, and the next Tab lands inside <main>. Run again on 598c4a4 for this record."
+      "note": "48 of 48 runs: the first Tab stop is the skip link, Enter moves the focus into <main> and the next Tab lands inside <main>."
     },
     "keyboard.overlays": {
       "result": "pass",
-      "note": "In 4 projects: the lightbox a gallery picture opens (a modal dialog named Image viewer; Tab and Shift+Tab stay inside, Escape closes it and returns focus to the picture); the search palette (Enter on its trigger, Escape returns focus, Ctrl+K opens and closes it); at 390 px the menu sheet and the tab bar's Search (focus stays inside, Escape returns it to the trigger); the account menu of a signed-in reader (the mock's cookie) opens with Enter, and Escape returns focus to its toggle. Chromium only."
+      "note": "Search palette and menu sheet, 92 openings by their trigger: focus inside, kept there through 25 Tab and Shift+Tab, Escape closes and returns it. Ctrl+K opens and closes the palette (40 of 40). The account menu of a signed-in reader opens with Enter, and Escape returns focus to its toggle (4 of 4). The gallery lightbox opens with Enter as a modal dialog with focus inside, the page behind is not reached, Escape returns focus to the picture (4 of 4). Chromium only."
     },
     "screen-reader.landmarks": {
       "result": "pass",
-      "note": "axe (wcag2a to wcag22aa) of a11y.spec.ts on every page of the suite, the specimen included, no violation; and a DOM probe of the 6 pages: one main, named navigations, noche and dia at 1280 and 390 px. From the DOM, not with a screen reader."
+      "note": "From the DOM and axe, not with a screen reader: axe (a11y.spec.ts, core-a11y.spec.ts) with no violation, and on the 48 runs one main, one header and one footer, every nav with its own name."
     },
     "screen-reader.headings": {
       "result": "pass",
-      "note": "axe heading rules of the same runs, and a DOM probe of the 6 pages: one h1 and no skipped level. That the heading list reads as an outline was not judged by a person."
+      "note": "From the DOM and axe, not with a screen reader: one h1 and no skipped level on the 48 runs. The agent read the heading lists as outlines; on the specimen some sample cards are level 2 among their neighbors at level 3. That the list reads well aloud was not judged."
     },
     "screen-reader.names": {
       "result": "not-verified",
-      "note": "The maintainer chose not to run this line for this version (2026-12-12: \"mark them not verified\"). Known from the keyboard walk: the focusable code blocks and playground outputs have no label or role of their own (bogd3v/micelio#1139; keyboard.operable)."
+      "note": "Not run: the maintainer chose not to run the screen-reader names and announcements lines for this version (2026-12-23: \"leave screen-reader unverified\"). Known from the DOM: focusable code blocks and playground outputs have no role or label of their own (bogd3v/micelio#1139)."
     },
     "screen-reader.announcements": {
       "result": "not-verified",
-      "note": "The maintainer chose not to run this line for this version (2026-12-12: \"mark them not verified\")."
+      "note": "Not run: the maintainer chose not to run the screen-reader names and announcements lines for this version (2026-12-23: \"leave screen-reader unverified\")."
     },
     "screen-reader.language": {
       "result": "pass",
-      "note": "axe html-has-lang and valid-lang on every page; a DOM probe: html lang is es on the Spanish article and en on the others, and reference titles whose data declares a language carry lang=\"en\". Checked in the DOM, not with a screen reader."
+      "note": "From the DOM and axe, not with a screen reader: html lang is es on the Spanish article and en on the other pages. Of the Spanish article's 4 references the 2 whose data declares a language carry lang=\"en\"; the mock declares none for the other 2, both with English titles."
     },
     "zoom.200": {
       "result": "pass",
-      "note": "640x400 at devicePixelRatio 2 (200 % of 1280), noche and dia, home, blog, article, about, specimen and the Spanish article, privacy notice shown and dismissed: every control and text node, SVG text included, compared with the viewport and each clipping ancestor (a box that scrolls excuses only what it clips itself): 0 cut, and no page scrolls horizontally."
+      "note": "640 x 400 px at a device pixel ratio of 2, 6 pages x noche/dia x notice shown/dismissed (24 runs): no horizontal scroll, and no text, control, image or drawing cut, by script (the hidden route announcer left out)."
     },
     "zoom.reflow-320": {
       "result": "pass",
-      "note": "noche and dia at 320x640, the 6 pages, privacy notice shown and dismissed: no page scrolls horizontally; every control, text node and SVG text compared with the viewport and each ancestor that clips it, a box that scrolls excusing only what it clips itself. The specimen's pricing table is 238 px wide in a 278 px section. Cut: 0, apart from 1 item named, the Open menu button of the specimen's copy of the centered header (44.4 px past; the core's specimen frame clips it, the copy is inert, and bogota's own header fits). The words of the table's narrow cells break inside (\"Start/er\"), accepted by the maintainer. Also reflow.spec.ts."
+      "note": "320 x 640 px, the same 24 runs: no horizontal page scroll, no text cut. Cut boxes: the hero photo, cropped by its frame by design, and the menu button of the specimen's inert header copy, clipped by the specimen frame. reflow.spec.ts and support-card.spec.ts pass."
     },
     "zoom.text-spacing": {
       "result": "pass",
-      "note": "WCAG 1.4.12 CSS (line height 1.5, letter spacing .12em, word spacing .16em, paragraph margin 2em) on the 6 pages, noche and dia at 1280 and 390 px, notice shown and dismissed, the same clipping count, no horizontal scroll: 0 cut apart from the Open menu button of the specimen's header copy (390 px) and the caption of the footer's landscape drawing at 1280 px (\"Eastern hills · view from the west\"), which is 40 px past its box with normal spacing too and hidden from screen readers (aria-hidden), so text spacing loses nothing there. The labels of the About diagram and of the fediverse diagrams show whole."
+      "note": "Line height 1.5, letter spacing .12em, word spacing .16em and paragraph margin 2em on the 6 pages, noche and dia at 1280 and 390 px, notice shown and dismissed (48 runs): no newly cut text and no new horizontal scroll. The photo credit of the hero was also looked at with that spacing and shows whole."
     },
     "motion.reduced": {
       "result": "pass",
-      "note": "motion/reduced.spec.ts, noche-reduced and dia-reduced: no animation after load and while scrolling on every page, the section pages and the specimen, and none while the theme switch, the search palette, the menu sheet and the account menu open and close. Chromium only."
+      "note": "motion/reduced.spec.ts, noche-reduced and dia-reduced (22 passed), at 1280 px and the menu sheet at 390: no animation after load and while scrolling on home, blog, article, about, both section pages and the specimen, and none while the theme switch, search palette, menu sheet and account menu open and close. The specimen's marquee holds a linked logo, so the core never animates it; a probe made it linkless in the page, and it ran without the preference and stood still with reduced motion. The Spanish article's slider, not in those specs, holds its slide for 8 s with reduced motion and moves on without it (that it moves by itself is bogd3v/micelio#1136). Navigation between pages was not checked. Chromium only."
     },
     "motion.forced-colors": {
       "result": "fail",
       "cause": "core",
       "issue": "https://github.com/bogd3v/micelio/issues/1101",
-      "note": "Selected segments and chips read as solid blocks with their label hidden, and the current tab of the bottom bar cannot be told from the others (seen in captures of bogota in noche and dia; the issue reproduces both with starter). Chromium emulation, not Windows High Contrast. The new markup other than the slider keeps its marks and, as in normal colors, its rings. The slider's picture link, arrows and dots do not show their focus at 3:1 on every photo in forced colors (bogd3v/micelio#1135)."
+      "note": "forcedColors: active (Chromium emulation, not Windows High Contrast), captures looked at by the agent. Selected segments and chips show as solid blocks with their label hidden, and the current tab of the bottom bar cannot be told from the others (bogd3v/micelio#1101). The header's current page and the search palette's active result lose their mark (bogd3v/micelio#1154). The numbered grid, badges, logo clouds, hero and support card keep their borders, numbers, links and focus rings, and the logos show. Rings: the same are cut as in normal colors (keyboard.focus-visible)."
     },
     "pointer.target-size": {
       "result": "pass",
-      "note": "axe target-size (wcag22aa): no violation. Hit areas by elementFromPoint, 6 pages, noche and dia at 1280 and 390 px, notice shown and dismissed: slider Previous and Next 44x44 px at least, gallery pictures 252x132, Copy code 50x39, table of contents links 245x38 at 1280 and 308x44 at 390. Under 24x24 and not meeting the 24 px circle rule of WCAG 2.5.8: only the slider dots (24x4 at least, over the picture link) and two citation links of the Spanish article, which pass by the inline exception (they sit in a sentence). Other targets under 24x24, the specimen's 13x13 consent checkboxes among them, meet the rule. The dots' pass rests on 2.5.8's equivalent exception, which the checklist does not spell out: Previous and Next, on the same page, reach every slide of every slider with a pointer."
+      "note": "axe target-size: no violation. By script, 48 runs, signed out with overlays closed: every control under 24 x 24 px has room for a 24 px circle or sits in a sentence (inline), except the slider dots (24 or 40 x 4 px, over the picture link). They pass by the equivalent exception of 2.5.8, which the checklist does not spell out: Previous and Next (44 x 44 px) reach every slide. The numbered grid's title link (44 x 21) and badge link (99 x 20 px), new at this pin, have room; a logo link is 96 x 32 px."
     },
     "pointer.dragging": {
       "result": "pass",
-      "note": "Nothing needs dragging: the slider moves with a click on Previous or Next (44x44 px), which reach every slide, or on a dot, and with the arrow keys."
+      "note": "The slider of the Spanish article takes a touch swipe (tried at 390 px, noche and dia); Previous and Next (44 x 44 px) are its single-pointer alternative, by tap and by click at both widths, and the arrow keys and dots change the slide too. The menu sheet closes by a swipe down on its header and, by a tap, with its Close button (390 px). No element of the slider is draggable=true. Rows that scroll sideways use the browser's own scrolling. No other drag or swipe handler was found in the core's components and islands."
     }
   }
 }
