@@ -220,3 +220,25 @@
     outline: 2px solid var(--focus);
     outline-offset: -2px;
 }
+
+/* The drawing paints over the scroller's own ring, so the wrapper draws it again above the layers (z-index 1 to 6) and under the fixed bars; 352px is .bogota-land's height below 768px, where the box is focusable (WCAG 2.4.7) */
+.bogota-panorama:has(> .bogota-land-scroll:focus-visible)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 352px;
+    z-index: 7;
+    pointer-events: none;
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    /* A band of the page's color inside the ring, so it keeps 3:1 where the drawing next to it is close to its color */
+    box-shadow: inset 0 0 0 4px var(--surface);
+}
+
+@media (forced-colors: active) {
+    .bogota-panorama:has(> .bogota-land-scroll:focus-visible)::after {
+        outline-color: Highlight;
+    }
+}

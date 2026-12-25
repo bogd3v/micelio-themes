@@ -167,12 +167,10 @@
 .myc-section-logo-track .myc-section-media {
     border: 0;
     opacity: 0.7;
-    filter: grayscale(1);
 }
 
 .myc-section-logo-track .myc-section-item:hover .myc-section-media {
     opacity: 1;
-    filter: none;
 }
 
 /* Testimonials: a large quotation mark and a mono byline */
