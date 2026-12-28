@@ -5,9 +5,9 @@ The official theme of Micelio. Its colors come from the Micelio logo: a firm ori
 - **Modes:** `claro` (the default) and `oscuro`.
 - **Layout:** `bar` header, `showcase` home, `list` post list, `aside` article, `minimal` footer.
 - **Fonts:** Bricolage Grotesque for titles and Archivo for text; code uses the system monospace.
-- **Slots:** `ThemeMark` (the Micelio symbol in one ink and the site name), `ThemeHero` (the network grown from its origin), `ThemeIllustration` (a small colony per category) and `ThemeProgressMarker` (a node on the reading bar). All are static.
+- **Slots:** `ThemeMark` (the Micelio symbol in one ink and the site name), `ThemeHero` (the network grown from its origin), `ThemeIllustration` (a small colony per category) and `ThemeProgressMarker` (a node on the reading bar). All are declarative: SVG files and CSS that the core draws, with no code, so from contract 2.6 the theme is data-only and activates without an image of its own.
 
-`ThemeMark` draws the Micelio symbol. No trademark rights are granted with it: a site that is not Micelio replaces the slot with its own mark (see the trademark policy linked from `THIRD-PARTY.md`).
+`ThemeMark` draws the Micelio symbol. No trademark rights are granted with it: a site that is not Micelio replaces `slots/ThemeMark.svg` with its own mark (see the trademark policy linked from `THIRD-PARTY.md`).
 
 ## Licenses
 

@@ -1,5 +1,5 @@
-/* ThemeProgressMarker: an origin node at the head of the reading bar */
-.espora-progress-node {
+/* ThemeProgressMarker: an origin node at the head of the reading bar, drawn on the empty element the core puts in the lane */
+.myc-progress-marker {
     position: absolute;
     left: -6px;
     top: 50%;
@@ -13,7 +13,7 @@
 }
 
 @media (forced-colors: active) {
-    .espora-progress-node {
+    .myc-progress-marker {
         background: CanvasText;
     }
 }
