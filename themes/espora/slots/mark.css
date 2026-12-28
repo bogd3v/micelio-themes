@@ -1,10 +1,11 @@
-/* ThemeMark: the symbol in one ink, then the site name */
-.espora-mark {
+/* ThemeMark: the symbol in one ink, then the site name the core writes, both on the wrapper the core puts around them */
+[data-slot="ThemeMark"] {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
     color: var(--ink);
-    line-height: 1;
+    font: var(--text-heading-2);
+    letter-spacing: var(--tracking-heading-1);
 }
 
 .espora-mark-glyph {
@@ -22,26 +23,18 @@
     stroke-linejoin: round;
 }
 
-.espora-mark-footer .espora-mark-threads {
-    stroke-width: 5.5;
-}
-
-.espora-mark-name {
-    font: var(--text-heading-2);
-    letter-spacing: var(--tracking-heading-1);
-}
-
-.espora-mark-footer {
+[data-slot="ThemeMark"][data-context="footer"] {
     gap: var(--space-4);
+    font: var(--text-heading-3);
 }
 
-.espora-mark-footer .espora-mark-name {
-    font: var(--text-heading-3);
+[data-slot="ThemeMark"][data-context="footer"] .espora-mark-threads {
+    stroke-width: 5.5;
 }
 
 /* At 320px the header row is wider than the page: the name gives way before the buttons do (WCAG 1.4.10) */
 @media (max-width: 359.98px) {
-    .espora-mark-header .espora-mark-name {
+    [data-slot="ThemeMark"][data-context="header"] {
         font: var(--text-heading-3);
     }
 }

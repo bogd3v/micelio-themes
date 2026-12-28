@@ -1,8 +1,10 @@
 /* ThemeIllustration: threads and nodes in the category color, the origin in ink */
+/* The size and the category color the page asks for are on the core's wrapper. A width here would beat the core's own on About and in the home guide's cards */
 .espora-colony {
     display: block;
-    max-width: 100%;
+    max-width: min(100%, var(--myc-slot-size, 100%));
     height: auto;
+    color: var(--myc-slot-color);
 }
 
 .espora-colony-threads {

@@ -1,0 +1,8 @@
+<!-- A small colony per category: threads and nodes in the category color, the origin in ink -->
+<svg xmlns="http://www.w3.org/2000/svg" class="espora-colony" viewBox="0 0 100 100" width="200" height="200">
+  <path class="espora-colony-threads" d="M18 76Q30 44 54 46M54 46Q60 24 80 22M54 46Q72 56 84 70"/>
+  <circle class="espora-colony-node" cx="54" cy="46" r="9"/>
+  <circle class="espora-colony-node" cx="80" cy="22" r="6"/>
+  <circle class="espora-colony-node" cx="84" cy="70" r="6"/>
+  <circle class="espora-colony-origin" cx="18" cy="76" r="12"/>
+</svg>

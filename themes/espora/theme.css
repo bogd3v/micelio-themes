@@ -69,6 +69,19 @@
     outline-offset: 2px;
 }
 
+/* Back to top is filled with --link, which in claro has the value of --focus, so the browser's own ring cannot
+   be seen on it: a ring apart from the button (WCAG 2.4.7). Forced colors keep the system's color. */
+.myc-back-to-top:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    .myc-back-to-top:focus-visible {
+        outline-color: Highlight;
+    }
+}
+
 .myc-kbd {
     border-radius: var(--radius-xs);
 }
@@ -96,6 +109,12 @@
 
 .myc-code {
     overflow: hidden;
+}
+
+/* That clip leaves only the top edge of the ring the core draws outside a code block's scroll area:
+   draw it inside (WCAG 2.4.7). */
+.myc-code pre:focus-visible {
+    outline-offset: -2px;
 }
 
 .myc-article-cover {
