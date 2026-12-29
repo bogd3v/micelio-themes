@@ -313,6 +313,13 @@ blockquote.myc-quote {
     box-shadow: 0 0 0 2px var(--ink);
 }
 
+/* The one figure that takes the focus is a slider's, and that rule of its picture is painted over a ring on its edge: the ring goes outside the
+   rule (WCAG 2.4.7, 1.4.11). In forced colors the browser draws it in a system colour */
+.myc-fig:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+}
+
 .myc-fig-cap,
 .myc-credit {
     font-weight: 500;

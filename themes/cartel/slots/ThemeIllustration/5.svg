@@ -1,0 +1,5 @@
+<!-- Two plates that overlap, one in the category's color. slots/print.css inks them -->
+<svg xmlns="http://www.w3.org/2000/svg" class="cartel-print" viewBox="0 0 100 100" width="200" height="200">
+  <path class="cartel-print-plate cartel-print-color" d="M10 30L30 10H44L10 44ZM10 62L62 10H76L10 76ZM22 90L90 22V36L36 90ZM54 90L90 54V68L68 90Z"/>
+  <path class="cartel-print-plate cartel-print-key" d="M30 50a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z"/>
+</svg>

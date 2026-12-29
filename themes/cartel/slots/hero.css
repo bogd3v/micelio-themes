@@ -1,5 +1,5 @@
 /* ThemeHero: fills the box the core gives it (760 x 720 from 1024px, 390 x 300 below) */
-/* The root keeps the box and the display the core gives it (hidden below 1024px, or the compact box): only the drawing is laid out here */
+/* The wrapper keeps the box and the display the core gives it (hidden below 1024px, or the compact box): only the drawing is laid out here */
 .cartel-hero-art {
     display: block;
     box-sizing: border-box;
@@ -11,7 +11,7 @@
     isolation: isolate;
 }
 
-.cartel-hero-compact .cartel-hero-art {
+[data-slot="ThemeHero"][data-compact] .cartel-hero-art {
     padding: var(--space-4);
 }
 

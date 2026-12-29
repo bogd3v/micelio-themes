@@ -1,0 +1,52 @@
+<!-- A two-ink poster: a halftone sun, a disc of the second ink printed over it, the ground and the printer's marks. slots/hero.css colors it -->
+<svg xmlns="http://www.w3.org/2000/svg" class="cartel-hero-art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <pattern id="tone-0" class="cartel-hero-tone" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.8"/>
+    </pattern>
+    <pattern id="tone-1" class="cartel-hero-tone" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="2.8"/>
+    </pattern>
+    <pattern id="tone-2" class="cartel-hero-tone" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="3.8"/>
+    </pattern>
+    <pattern id="tone-3" class="cartel-hero-tone" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="4.9"/>
+    </pattern>
+    <pattern id="tone-4" class="cartel-hero-tone" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="6"/>
+    </pattern>
+    <pattern id="tone-5" class="cartel-hero-tone" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="10"/>
+    </pattern>
+    <clipPath id="sun">
+      <circle cx="340" cy="270" r="200"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sun)">
+    <rect x="140" y="70" width="400" height="70" fill="url(#tone-0)"/>
+    <rect x="140" y="140" width="400" height="70" fill="url(#tone-1)"/>
+    <rect x="140" y="210" width="400" height="70" fill="url(#tone-2)"/>
+    <rect x="140" y="280" width="400" height="70" fill="url(#tone-3)"/>
+    <rect x="140" y="350" width="400" height="56" fill="url(#tone-4)"/>
+    <rect x="140" y="406" width="400" height="64" fill="url(#tone-5)"/>
+  </g>
+  <circle class="cartel-hero-disc" cx="196" cy="372" r="118"/>
+  <g class="cartel-hero-ground">
+    <rect x="40" y="486" width="520" height="22"/>
+    <rect x="40" y="520" width="520" height="14"/>
+    <rect x="40" y="546" width="520" height="8"/>
+    <rect x="40" y="564" width="520" height="4"/>
+  </g>
+  <g class="cartel-hero-marks">
+    <g>
+      <circle cx="566" cy="34" r="11"/>
+      <path d="M546 34h40M566 14v40"/>
+    </g>
+    <g>
+      <circle cx="34" cy="566" r="11"/>
+      <path d="M14 566h40M34 546v40"/>
+    </g>
+    <path d="M14 40V14H40M560 586H586V560"/>
+  </g>
+</svg>

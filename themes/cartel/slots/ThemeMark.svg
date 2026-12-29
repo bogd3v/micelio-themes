@@ -1,0 +1,6 @@
+<!-- Two inks out of register under a registration cross. The core writes the site name beside it -->
+<svg xmlns="http://www.w3.org/2000/svg" class="cartel-mark-glyph" viewBox="0 0 64 64">
+  <circle class="cartel-mark-second" cx="37" cy="37" r="21"/>
+  <circle class="cartel-mark-first" cx="27" cy="27" r="21"/>
+  <path class="cartel-mark-cross" d="M27 0V58M0 27H58"/>
+</svg>
