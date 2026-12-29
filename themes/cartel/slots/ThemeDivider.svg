@@ -1,0 +1,83 @@
+<!-- The patches of the printer's control strip, one of each ink and three tints, placed back from the start of the dotted rule, which fills the drawing's box. slots/divider.css inks them and draws the rule and the registration marks -->
+<svg xmlns="http://www.w3.org/2000/svg" class="cartel-strip-row" width="20" height="20">
+  <defs>
+    <radialGradient id="tint-0">
+      <stop class="cartel-strip-ink" offset="0.76"/>
+      <stop class="cartel-strip-clear" offset="0.92"/>
+    </radialGradient>
+    <radialGradient id="tint-1">
+      <stop class="cartel-strip-ink" offset="0.52"/>
+      <stop class="cartel-strip-clear" offset="0.68"/>
+    </radialGradient>
+    <radialGradient id="tint-2">
+      <stop class="cartel-strip-ink" offset="0.28"/>
+      <stop class="cartel-strip-clear" offset="0.44"/>
+    </radialGradient>
+  </defs>
+  <g>
+    <rect class="cartel-strip-patch cartel-strip-key" x="-136" y="0" width="20" height="20"/>
+    <rect class="cartel-strip-patch cartel-strip-first" x="-116" y="0" width="20" height="20"/>
+    <rect class="cartel-strip-patch cartel-strip-second" x="-96" y="0" width="20" height="20"/>
+    <g class="cartel-strip-dots" fill="url(#tint-0)">
+      <rect x="-76" y="0" width="5" height="5"/>
+      <rect x="-71" y="0" width="5" height="5"/>
+      <rect x="-66" y="0" width="5" height="5"/>
+      <rect x="-61" y="0" width="5" height="5"/>
+      <rect x="-76" y="5" width="5" height="5"/>
+      <rect x="-71" y="5" width="5" height="5"/>
+      <rect x="-66" y="5" width="5" height="5"/>
+      <rect x="-61" y="5" width="5" height="5"/>
+      <rect x="-76" y="10" width="5" height="5"/>
+      <rect x="-71" y="10" width="5" height="5"/>
+      <rect x="-66" y="10" width="5" height="5"/>
+      <rect x="-61" y="10" width="5" height="5"/>
+      <rect x="-76" y="15" width="5" height="5"/>
+      <rect x="-71" y="15" width="5" height="5"/>
+      <rect x="-66" y="15" width="5" height="5"/>
+      <rect x="-61" y="15" width="5" height="5"/>
+    </g>
+    <g class="cartel-strip-dots" fill="url(#tint-1)">
+      <rect x="-56" y="0" width="5" height="5"/>
+      <rect x="-51" y="0" width="5" height="5"/>
+      <rect x="-46" y="0" width="5" height="5"/>
+      <rect x="-41" y="0" width="5" height="5"/>
+      <rect x="-56" y="5" width="5" height="5"/>
+      <rect x="-51" y="5" width="5" height="5"/>
+      <rect x="-46" y="5" width="5" height="5"/>
+      <rect x="-41" y="5" width="5" height="5"/>
+      <rect x="-56" y="10" width="5" height="5"/>
+      <rect x="-51" y="10" width="5" height="5"/>
+      <rect x="-46" y="10" width="5" height="5"/>
+      <rect x="-41" y="10" width="5" height="5"/>
+      <rect x="-56" y="15" width="5" height="5"/>
+      <rect x="-51" y="15" width="5" height="5"/>
+      <rect x="-46" y="15" width="5" height="5"/>
+      <rect x="-41" y="15" width="5" height="5"/>
+    </g>
+    <g class="cartel-strip-dots" fill="url(#tint-2)">
+      <rect x="-36" y="0" width="5" height="5"/>
+      <rect x="-31" y="0" width="5" height="5"/>
+      <rect x="-26" y="0" width="5" height="5"/>
+      <rect x="-21" y="0" width="5" height="5"/>
+      <rect x="-36" y="5" width="5" height="5"/>
+      <rect x="-31" y="5" width="5" height="5"/>
+      <rect x="-26" y="5" width="5" height="5"/>
+      <rect x="-21" y="5" width="5" height="5"/>
+      <rect x="-36" y="10" width="5" height="5"/>
+      <rect x="-31" y="10" width="5" height="5"/>
+      <rect x="-26" y="10" width="5" height="5"/>
+      <rect x="-21" y="10" width="5" height="5"/>
+      <rect x="-36" y="15" width="5" height="5"/>
+      <rect x="-31" y="15" width="5" height="5"/>
+      <rect x="-26" y="15" width="5" height="5"/>
+      <rect x="-21" y="15" width="5" height="5"/>
+    </g>
+    <rect class="cartel-strip-frame" x="-135.5" y="0.5" width="19" height="19"/>
+    <rect class="cartel-strip-frame" x="-115.5" y="0.5" width="19" height="19"/>
+    <rect class="cartel-strip-frame" x="-95.5" y="0.5" width="19" height="19"/>
+    <rect class="cartel-strip-frame" x="-75.5" y="0.5" width="19" height="19"/>
+    <rect class="cartel-strip-frame" x="-55.5" y="0.5" width="19" height="19"/>
+    <rect class="cartel-strip-frame" x="-35.5" y="0.5" width="19" height="19"/>
+    <rect class="cartel-strip-frame cartel-strip-rule" x="0.5" y="7.5" height="4"/>
+  </g>
+</svg>

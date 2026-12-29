@@ -1,5 +1,7 @@
-/* ThemeDivider: the control strip a printer leaves on the edge of the sheet */
-.cartel-strip {
+/* ThemeDivider: the control strip a printer leaves on the edge of the sheet: two registration marks around ThemeDivider.svg, which holds the
+   six patches and fills the rest of the row. No engine agrees on a drawing that carries the near mark as its own border: WebKit clips the
+   patches to the round box, and Firefox moves them with the pixel ratio */
+[data-slot="ThemeDivider"] {
     display: flex;
     align-items: center;
     gap: var(--space-4);
@@ -7,8 +9,11 @@
 }
 
 /* A registration mark: a ring crossed by two hairlines */
-.cartel-strip-mark {
+[data-slot="ThemeDivider"]::before,
+[data-slot="ThemeDivider"]::after {
+    content: "";
     flex: none;
+    box-sizing: border-box;
     width: 20px;
     height: 20px;
     border: 1.5px solid var(--ink-muted);
@@ -18,57 +23,68 @@
         linear-gradient(var(--ink-muted), var(--ink-muted)) center / 1.5px 100% no-repeat;
 }
 
-.cartel-strip-patches {
-    display: flex;
-    flex: none;
-}
-
-.cartel-strip-patch {
-    width: 20px;
+/* A dotted rule runs to the far mark. It is the background of the drawing's content box; the padding before it holds the patches, which are
+   drawn back from that box */
+.cartel-strip-row {
+    display: block;
+    flex: 1;
+    min-width: 0;
     height: 20px;
+    overflow: visible;
+    padding-inline-start: 136px;
+    background: radial-gradient(circle at center, var(--line-strong) 0 1.1px, transparent 1.5px) content-box 0 50% / 5px 5px repeat-x;
 }
 
 .cartel-strip-key {
-    background: var(--ink);
+    fill: var(--ink);
 }
 
 .cartel-strip-first {
-    background: var(--accent);
+    fill: var(--accent);
 }
 
 .cartel-strip-second {
-    background: var(--overprint);
+    fill: var(--overprint);
 }
 
-/* Three tints of the first ink, as halftones */
-.cartel-strip-tone-3 {
-    background: radial-gradient(circle at center, var(--accent) 0 1.9px, transparent 2.3px) 0 0 / 5px 5px;
+/* Three tints of the first ink, as halftones: a dot fades out over its last 0.4px */
+.cartel-strip-ink,
+.cartel-strip-clear {
+    stop-color: var(--accent);
 }
 
-.cartel-strip-tone-2 {
-    background: radial-gradient(circle at center, var(--accent) 0 1.3px, transparent 1.7px) 0 0 / 5px 5px;
+.cartel-strip-clear {
+    stop-opacity: 0;
 }
 
-.cartel-strip-tone-1 {
-    background: radial-gradient(circle at center, var(--accent) 0 0.7px, transparent 1.1px) 0 0 / 5px 5px;
+.cartel-strip-frame {
+    display: none;
 }
 
-/* A dotted rule runs to the far mark */
+/* In forced colors the rule is a frame, a rectangle of the drawing as wide as its content box */
 .cartel-strip-rule {
-    flex: 1;
-    height: 5px;
-    background: radial-gradient(circle at center, var(--line-strong) 0 1.1px, transparent 1.5px) 0 0 / 5px 5px;
+    width: calc(100% - 1px);
 }
 
 @media (forced-colors: active) {
-    .cartel-strip-mark {
-        border-color: CanvasText;
+    .cartel-strip-patch,
+    .cartel-strip-dots {
+        display: none;
+    }
+
+    .cartel-strip-frame {
+        display: inline;
+        fill: none;
+        stroke: CanvasText;
+    }
+
+    .cartel-strip-row {
         background: none;
     }
 
-    .cartel-strip-patch,
-    .cartel-strip-rule {
+    [data-slot="ThemeDivider"]::before,
+    [data-slot="ThemeDivider"]::after {
+        border-color: CanvasText;
         background: none;
-        border: 1px solid CanvasText;
     }
 }

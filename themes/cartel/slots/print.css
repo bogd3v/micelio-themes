@@ -1,6 +1,10 @@
-/* ThemeIllustration: two plates. The category's color arrives as the color of the drawing */
+/* ThemeIllustration: two plates. The category's color and the size the page asks for are on the core's wrapper.
+   A width here would beat the core's own on About and in the home guide's cards */
 .cartel-print {
     display: block;
+    max-width: min(100%, var(--myc-slot-size, 100%));
+    height: auto;
+    color: var(--myc-slot-color);
     isolation: isolate;
 }
 

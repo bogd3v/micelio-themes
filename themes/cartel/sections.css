@@ -71,6 +71,14 @@
     box-shadow: 0 0 0 2px var(--ink);
 }
 
+/* The ring of a linked picture, a gallery's or a logo's, would lie on that rule and only change its color: it goes outside the rule (WCAG 2.4.7,
+   1.4.11). In forced colors the browser draws it in a system colour */
+.myc-section[data-section="gallery"] .myc-section-item figure > a:focus-visible,
+.myc-section-logo-track a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+}
+
 /* Figures are the loudest thing on the sheet */
 .myc-section-stat-value {
     font-family: var(--font-display);
