@@ -1,0 +1,4 @@
+<!-- The lozenge between the two rules of divider.css -->
+<svg xmlns="http://www.w3.org/2000/svg" class="gaceta-divider-orn" viewBox="0 0 24 12">
+  <path d="M12 1L17 6L12 11L7 6Z"/>
+</svg>

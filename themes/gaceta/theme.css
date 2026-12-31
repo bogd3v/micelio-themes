@@ -523,6 +523,19 @@ blockquote.myc-quote {
     }
 }
 
+/* Forced colors: a slider's ring draws where the 1px outline of its media was, and the two system colors are under 3:1 of each other, so the outline
+   moves 1px inside the picture. The header's two lines lie where the ring of its mode and language buttons draws, so an unselected one takes its ring inside */
+@media (forced-colors: active) {
+    .myc-section-media,
+    .myc-fig-media {
+        outline-offset: -1px;
+    }
+
+    .myc-header .myc-seg[aria-pressed="false"]:focus-visible {
+        outline-offset: -3px;
+    }
+}
+
 /* The one motion: the ink of an underline settles as a link is approached (ADR 0005, section 10) */
 @media (prefers-reduced-motion: no-preference) {
     .myc-post-row-link,

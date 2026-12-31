@@ -1,8 +1,10 @@
 /* The ornaments of ThemeIllustration, ThemeHero and ThemeDivider: one ink, filled shapes and hairline rules */
+/* The size and the category color the page asks for are on the core's wrapper. A width here would beat the core's own on About and in the home guide's cards */
 .gaceta-vignette {
     display: block;
-    max-width: 100%;
+    max-width: min(100%, var(--myc-slot-size, 100%));
     height: auto;
+    color: var(--myc-slot-color);
 }
 
 .gaceta-orn-fill {
@@ -16,8 +18,8 @@
     stroke-linecap: square;
 }
 
+/* Vignettes keep the category color in forced colors: it is what 0.1.2 drew, whose color was on the element */
 @media (forced-colors: active) {
-    .gaceta-vignette,
     .gaceta-hero {
         color: CanvasText;
     }

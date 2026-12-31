@@ -1,13 +1,33 @@
-/* ThemeMark: the nameplate. The name in the text face at its heaviest, flanked by a rule and a lozenge of the stamp ink */
-.gaceta-mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45em;
-    color: var(--ink);
-    line-height: 1;
+/* ThemeMark: the nameplate. The site name the core writes, in the text face at its heaviest, flanked on both sides by a rule and a
+   lozenge of the stamp ink. The ornaments are one polygon cut out of a plain color, so both sides are one drawing, follow the mode and need no file */
+
+/* The ornaments keep to the size of the link around the mark (20px in the header; in the footers the inherited size, or 40px, and 56px from 768px,
+   in the columns footer), while the wrapper takes the name's own size. Each place declares that length in px or rem, which mean the same here as on
+   the link: an em would resolve against the name, and only a registered property (Firefox 128) would keep it to the link */
+.myc-brand {
+    --gaceta-link-em: 20px;
 }
 
-.gaceta-mark-name {
+.myc-foot-brand {
+    --gaceta-link-em: 1rem;
+}
+
+.myc-foot[data-layout="columns"] .myc-foot-brand {
+    --gaceta-link-em: 40px;
+}
+
+@media (min-width: 768px) {
+    .myc-foot[data-layout="columns"] .myc-foot-brand {
+        --gaceta-link-em: 56px;
+    }
+}
+
+[data-slot="ThemeMark"] {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--gaceta-link-em) * 0.45);
+    color: var(--ink);
+    line-height: 1;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 26px;
@@ -16,26 +36,38 @@
     white-space: nowrap;
 }
 
-.gaceta-mark-orn {
-    display: block;
+[data-slot="ThemeMark"]::before,
+[data-slot="ThemeMark"]::after {
+    content: "";
     flex: none;
-    width: 1.1em;
-    height: 0.55em;
+    /* A drawing of 24 by 12: a rule of 1 unit on each side of a lozenge (its half diagonal is 4 units and half a unit of stroke). The points are lengths
+       from the link's size, so the drawing keeps its own width when the box is put on whole pixels; contain: paint makes Chromium put the clipped box
+       there, as it puts an SVG, and without it the rules fall between two rows and fade */
+    --gaceta-orn-u: calc(var(--gaceta-link-em) * 1.1 / 24);
+    width: calc(var(--gaceta-orn-u) * 24);
+    height: calc(var(--gaceta-orn-u) * 12);
+    background: var(--accent);
+    clip-path: polygon(
+        0 calc(var(--gaceta-orn-u) * 5.5),
+        calc(var(--gaceta-orn-u) * 7.7929) calc(var(--gaceta-orn-u) * 5.5),
+        calc(var(--gaceta-orn-u) * 12) calc(var(--gaceta-orn-u) * 1.2929),
+        calc(var(--gaceta-orn-u) * 16.2071) calc(var(--gaceta-orn-u) * 5.5),
+        calc(var(--gaceta-orn-u) * 24) calc(var(--gaceta-orn-u) * 5.5),
+        calc(var(--gaceta-orn-u) * 24) calc(var(--gaceta-orn-u) * 6.5),
+        calc(var(--gaceta-orn-u) * 16.2071) calc(var(--gaceta-orn-u) * 6.5),
+        calc(var(--gaceta-orn-u) * 12) calc(var(--gaceta-orn-u) * 10.7071),
+        calc(var(--gaceta-orn-u) * 7.7929) calc(var(--gaceta-orn-u) * 6.5),
+        0 calc(var(--gaceta-orn-u) * 6.5));
+    contain: paint;
 }
 
-.gaceta-mark-orn path {
-    fill: var(--accent);
-    stroke: var(--accent);
-    stroke-width: 1;
-}
-
-.gaceta-mark-footer .gaceta-mark-name {
+[data-slot="ThemeMark"][data-context="footer"] {
     font-size: 22px;
 }
 
 /* On a wide page the nameplate is the masthead of the broadsheet */
 @media (min-width: 768px) {
-    .gaceta-mark-header .gaceta-mark-name {
+    [data-slot="ThemeMark"][data-context="header"] {
         font-size: 44px;
         letter-spacing: -0.02em;
     }
@@ -43,18 +75,21 @@
 
 /* At 320px the header row is narrower than a long name: the ornaments give way first (WCAG 1.4.10) */
 @media (max-width: 359.98px) {
-    .gaceta-mark-header .gaceta-mark-orn {
-        display: none;
+    [data-slot="ThemeMark"][data-context="header"] {
+        font-size: 21px;
     }
 
-    .gaceta-mark-header .gaceta-mark-name {
-        font-size: 21px;
+    [data-slot="ThemeMark"][data-context="header"]::before,
+    [data-slot="ThemeMark"][data-context="header"]::after {
+        display: none;
     }
 }
 
+/* Forced colors replace a background with the page's: the ornaments keep the system text color instead */
 @media (forced-colors: active) {
-    .gaceta-mark-orn path {
-        fill: CanvasText;
-        stroke: CanvasText;
+    [data-slot="ThemeMark"]::before,
+    [data-slot="ThemeMark"]::after {
+        forced-color-adjust: none;
+        background: CanvasText;
     }
 }
