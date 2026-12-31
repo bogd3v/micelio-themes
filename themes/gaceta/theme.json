@@ -1,9 +1,9 @@
 {
   "$schema": "../theme.schema.json",
-  "contract": "2.1",
+  "contract": "2.6",
   "id": "gaceta",
   "name": "Gaceta",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "AGPL-3.0-only",
   "modes": [
     {
@@ -37,6 +37,7 @@
   "images": {
     "favicon": "favicon.svg"
   },
+  "mark": "name",
   "layout": {
     "header": "centered",
     "home": "index",

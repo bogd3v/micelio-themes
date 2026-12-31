@@ -1,0 +1,5 @@
+<!-- A vignette of one ink: a compound rule: two hairlines, a lozenge and two points -->
+<svg xmlns="http://www.w3.org/2000/svg" class="gaceta-vignette" viewBox="0 0 100 100">
+  <path class="gaceta-orn-rule" d="M6 46H38M6 54H38M62 46H94M62 54H94"/>
+  <path class="gaceta-orn-fill" d="M50 36L64 50L50 64L36 50ZM4 47L7 50L4 53L1 50ZM96 47L99 50L96 53L93 50Z"/>
+</svg>

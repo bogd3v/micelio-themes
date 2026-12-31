@@ -1,0 +1,4 @@
+<!-- A vignette of one ink: an asterism -->
+<svg xmlns="http://www.w3.org/2000/svg" class="gaceta-vignette" viewBox="0 0 100 100">
+  <path class="gaceta-orn-rule" d="M50 20L50 44M39.61 26L60.39 38M39.61 38L60.39 26M32 52L32 76M21.61 58L42.39 70M21.61 70L42.39 58M68 52L68 76M57.61 58L78.39 70M57.61 70L78.39 58"/>
+</svg>

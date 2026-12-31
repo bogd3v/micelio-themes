@@ -1,85 +1,85 @@
 {
-  "version": "0.1.2",
-  "core": "598c4a4",
-  "date": "2026-12-15",
+  "version": "0.1.3",
+  "core": "a7dcc86",
+  "date": "2026-12-30",
   "by": "Alejandro Ramirez Garcia",
-  "method": "micelio 598c4a4 (the pin of this repository's workflows) with themes/ of micelio-themes main 9dafb47 plus this release's changes (gaceta 0.1.2), built with MICELIO_SPECIMEN=1 and NUXT_PUBLIC_THEME=gaceta, against the mock Strapi. An agent (Claude Code) ran 16 of the 18 lines under the supervision of the person in by: the core's theme specs and Playwright probe scripts of the run, not published, and it read their captures for forced colors. Not by a person, and no screen reader. Chromium only, prensa, archivo and microfilm at 1280 and 390 px (320 px and 200 % where a note says so), production build. The two screen-reader lines were not run: the maintainer chose not to run them for this version, so there is no maintainer run and the record is partial. Nothing is copied from the 0.1.1 record.",
+  "method": "micelio a7dcc86, themes/ of micelio-themes main 82c96a2 plus gaceta 0.1.3, installed by admission in the data-only themes' build (minimal theme, MICELIO_SPECIMEN=1), mock Strapi. An agent (Claude Code) ran 16 of the 18 lines, supervised by the person in by: core theme specs, Playwright probes and captures; no person, no screen reader. Chromium (native-APIs-off specs in Firefox too), prensa, archivo, microfilm, 1280 and 390 px unless a note says so: home, blog, article, About, specimen, Spanish article. Probes ran with the privacy notice shown and dismissed (those of single causes, framed media and the featured card: dismissed only), the core's specs as they set it. Motion was reduced, except in the native-APIs-off specs, in the probe of forced-colors states and where a note says normal. Some probes ran again on 2026-12-31.",
   "lines": {
     "keyboard.operable": {
       "result": "pass",
-      "note": "Tab walk of home, blog, article, About, specimen and the Spanish article, privacy notice shown and dismissed, prensa, archivo and microfilm at 1280 and 390 px (72 runs, 7458 stops): no visible control was left out. Operated by keyboard in all 6 projects, notice dismissed, in 2 runs: a gallery picture opens the lightbox with Enter; the slider moves with ArrowRight, ArrowLeft, Next (Enter), Previous (Space) and a dot (Enter); Copy code copies; the Spanish article's table (741 px in a box of 280 at 320 px) scrolls with the arrow keys; the first 5 <details> open and close with Enter and Space; 2 consent checkboxes with Space; the theme switch; the search palette. The links with an icon and the featured post's link are Tab stops. Focusable code blocks and playground outputs have no label or role of their own (core, bogd3v/micelio#1139). Not every control was activated."
+      "note": "With motion reduced, a Tab walk of the 6 pages left out no visible control. Every control given Enter, Space or its keys took them; the click was stopped there, so not every effect was seen. Sliders were run apart, and blocks with nothing to scroll got no key. Run to their effect: every slider of the specimen and the Spanish article, a disclosure, a checkbox, Copy, the theme switch, the notice and the overlays. Code blocks have no role or name (bogd3v/micelio#1139). With normal motion a Tab walk does not reach some slide links of the specimen and the Spanish article (bogd3v/micelio#1136)."
     },
     "keyboard.order": {
       "result": "pass",
-      "note": "The core's order oracle on the 6 pages, 6 projects, notice shown and dismissed (72 runs): no departure on home, About, article, the Spanish article and the specimen, nor on blog at 390 px. On blog at 1280 it reports 6 stops of the sticky side column (2 recent posts, 3 RSS links, the fediverse link), each reported as coming after the first stop of the page; as measured positions that column is read after the list. On About at 1280, as measured positions: the code block (left) is a stop before 'search' and 'topics' (right), which start higher, and 'Buy me a coffee' (left) before 'LinkedIn' (right), which is higher. Both pairs are side-by-side columns, accepted as not a defect in bogd3v/micelio#957 (D-957-1)."
+      "note": "The core's order check on the 6 pages, the page scrolled: no departure but the blog's side column at 1280 px, reported after the first stop, which the agent read as a column that follows the list. The privacy notice comes after the page and before Back to top."
     },
     "keyboard.focus-visible": {
       "result": "fail",
       "cause": "core",
-      "issue": "https://github.com/bogd3v/micelio/issues/1135",
-      "note": "Every Tab stop of 6 pages: 72 runs, notice shown/dismissed, normal/forced colors. Fail (core, bogd3v/micelio#1135): the slider's picture link (0 px at 3:1 in normal colors, 2.18:1 at most), its arrows' ring (0 px at 3:1, 2.78:1 at most, but 232 px on microfilm's Spanish article) and, in forced microfilm on the specimen, arrows and dots (1.78:1). Also core: a specimen post row cut by its frame (#1038; 0 px on 3 of 40 row stops per mode), part rings of chips at 390 px (#1138). The slider's own stop: 0.1.1 covered its ring with the media's 1px outline; 0.1.2 takes that off while it has focus, and all 4 sides reach 3:1. Back to top: Tab reaches it at the page end (72 of 72) and on the specimen there 298 to 344 px change by 3:1. At 390 px with the focus kept on it and the page scrolled, over a dark area the theme's own ring is under 3:1: fewest 3 px (archivo), 4 (prensa), 34 (microfilm); not fixed here (maintainer, 2026-12-15). At 1280 never under 192 px. Not measured: overlays, signed-in."
+      "issue": "https://github.com/bogd3v/micelio/issues/1038",
+      "note": "Fails because of the core. Rings show in part in the specimen's frames (bogd3v/micelio#1038), on scrolling chips and About's topics at 390 px (bogd3v/micelio#1138), on the skip links (bogd3v/micelio#1247) and, in normal colors, on controls joined to a neighbour (bogd3v/micelio#1252). The search palette's field shows none in normal colors (bogd3v/micelio#1233). Back to top's ring does not show over some fills (bogd3v/micelio#1235). The theme's sticky header can cover the top of a tall stop's ring (home's featured card at 1280 px; a slider picture with the notice shown); the ring's other sides show."
     },
     "keyboard.focus-not-hidden": {
       "result": "pass",
-      "note": "focus-not-obscured.spec.ts (18 runs) and notice-room.spec.ts (36 runs) of the core pass, and 15 sample points on every stop of the 72 runs: no stop hidden whole at 1280. At 390 px the last topic chip of home and blog (Linux and open source) takes the focus with 21 of 228 px on screen and the rail does not scroll to it (the probe's sample points miss it; it is not hidden whole). Less than half of the sample points on a stop: slider picture links at 390 px (Spanish article 7 of 15, specimen 6 of 15)."
+      "note": "The core's focus-not-obscured and notice-room specs pass, and on the Tab walk, in normal and forced colors, no focused element was hidden whole. With normal motion the core's slider moves every 6 s whatever has the focus, so the next slide replaces a focused slide link, which keeps the focus (bogd3v/micelio#1136). It passes because the line asks about the header, tab bar, notice and Back to top."
     },
     "keyboard.skip-link": {
       "result": "pass",
-      "note": "All 72 runs (6 pages x 6 projects x notice shown and dismissed): the first Tab stop is the skip link, Enter moves focus into <main>, and the next Tab lands inside <main>."
+      "note": "On the 6 pages the skip link is the first stop and Enter moves the focus into main, where the next Tab stays. Its ring shows only in part (bogd3v/micelio#1247)."
     },
     "keyboard.overlays": {
       "result": "pass",
-      "note": "In the 6 projects, notice dismissed, in 2 runs: the lightbox a gallery picture opens (a dialog named Image viewer; Tab and Shift+Tab stay inside it, Escape closes it and returns focus to the picture); the search palette (Enter on its trigger, Escape returns focus; Ctrl+K opens and closes it); at 390 px the menu sheet from both its triggers and the search palette from both of its (the same checks); the account menu of a signed-in reader (the mock's) opens with Enter, and Escape returns focus to its toggle. Chromium only."
+      "note": "The lightbox, the search palette (its control and Ctrl+K) and, at 390 px, the menu sheet and the tab bar's Search open by keyboard, close with Escape and return the focus; Tab in them reaches no control of the page. A signed-in reader's account menu opens with Enter and Escape returns the focus to its toggle. Tab leaves that menu open; Escape then closes it without moving the focus."
     },
     "screen-reader.landmarks": {
       "result": "pass",
-      "note": "axe (wcag2a to wcag22aa) of a11y.spec.ts (36 tests: 30 axe runs of five pages in six projects, and 6 id tests) and core-a11y.spec.ts (36 runs) of the core, no violation; and a DOM probe of the 6 pages in 6 projects: one main and one header on each, every nav with a name (none unnamed), one footer (two on the specimen). From the DOM, not with a screen reader."
+      "note": "From the page's code, not with a screen reader: each of the 6 pages has one main, a header, a footer (two on the specimen, which also repeats the header) and no nav without a name. axe reports no violation."
     },
     "screen-reader.headings": {
       "result": "pass",
-      "note": "A DOM probe of the 6 pages in 6 projects (36 runs): one h1 and no skipped level (the specimen's frames left out); core-a11y.spec.ts: the specimen has one level-1 heading. That the heading list reads as an outline was not judged by a person."
+      "note": "From the page's code, not with a screen reader: each of the 6 pages has one h1 and skips no level, the specimen's frames counted as the core exposes them. The agent, not a person, read the heading lists as outlines of their pages."
     },
     "screen-reader.names": {
       "result": "not-verified",
-      "note": "The maintainer chose not to run this line for this version (2026-12-14). Known from the keyboard walk: the focusable code blocks and playground outputs have no label or role of their own (bogd3v/micelio#1139)."
+      "note": "Not run: the maintainer's choice. The keyboard probes found focusable code blocks without role or name (bogd3v/micelio#1139)."
     },
     "screen-reader.announcements": {
       "result": "not-verified",
-      "note": "The maintainer chose not to run this line for this version (2026-12-14)."
+      "note": "Not run: the maintainer's choice."
     },
     "screen-reader.language": {
       "result": "pass",
-      "note": "axe html-has-lang and valid-lang in a11y.spec.ts and core-a11y.spec.ts, no violation; a DOM probe: html lang is es on the Spanish article and en on the others; the ES and EN buttons of the language switch carry lang, and on the Spanish article two English reference titles. Checked in the DOM, not with a screen reader."
+      "note": "From the page's code, not with a screen reader: html lang is es on the Spanish article and en on the other pages; the language buttons and two English reference titles on the Spanish article carry their own lang. axe reports no violation. Nobody read the text for unmarked changes of language."
     },
     "zoom.200": {
       "result": "pass",
-      "note": "640x400 at devicePixelRatio 2 (200 % of 1280), prensa, archivo and microfilm, the 6 pages, notice shown and dismissed (36 runs): every control and text node, SVG text included, compared with the viewport and each clipping ancestor (a box that scrolls excuses only what it clips itself): 0 cut, and no page scrolls horizontally."
+      "note": "At 640x400, ratio 2, on the 6 pages: with motion reduced nothing is cut and no page scrolls sideways. Text, controls, images and the theme's drawings were measured, hidden skip links and screen-reader text aside; in what scrolls on its own, the drawings only. With normal motion an article's reading bar clips the progress marker at the top and the end of the page, and the sliders' frames crop their zoomed picture. The marker is decoration, hidden from assistive technology; no text or control is cut."
     },
     "zoom.reflow-320": {
       "result": "pass",
-      "note": "320x640, the 3 modes, the 6 pages, notice shown and dismissed (36 runs), the same comparison: 0 cut, and no page scrolls horizontally; the specimen's pricing table is 246 px wide in a 278 px section. Also reflow.spec.ts of the core (12 runs)."
+      "note": "At 320x640 no page of the 6 scrolls sideways. With motion reduced the one thing cut is the compact hero's drawing in the specimen's frame: decorative, in a box of fixed width from the core's stylesheet. The core's reflow.spec.ts passes. With normal motion the cuts of zoom.200 are added."
     },
     "zoom.text-spacing": {
       "result": "pass",
-      "note": "WCAG 1.4.12 CSS (line height 1.5, letter spacing .12em, word spacing .16em, paragraph margin 2em) on the 6 pages, 3 modes, 1280 and 390 px, notice shown and dismissed (72 runs), the same comparison: no horizontal scroll, and 0 cut apart from the Open menu button of the specimen's copy of the centered header at 390 px (13.7 px past; the core's specimen frame clips it)."
+      "note": "With line height 1.5, letter spacing 0.12 em, word spacing 0.16 em and 2 em after paragraphs, no two texts of the flow of the 6 pages overlap (fixed boxes aside) and no page scrolls sideways. With motion reduced, cut at 390 px only, in the specimen's frames: the compact hero's drawing and the Open menu button of an inert header copy. With normal motion the cuts of zoom.200 are added."
     },
     "motion.reduced": {
       "result": "pass",
-      "note": "motion/reduced.spec.ts of the core in prensa-reduced, archivo-reduced and microfilm-reduced (33 tests): no animation after load and while scrolling on home, blog, article, About, the section pages and the specimen, and none while the theme switch, the search palette, the menu sheet and the account menu open and close. Chromium only."
+      "note": "The core's reduced-motion spec passes. On the 6 pages a probe found no running animation after load or scrolling, and the page stayed still."
     },
     "motion.forced-colors": {
       "result": "fail",
       "cause": "core",
       "issue": "https://github.com/bogd3v/micelio/issues/1101",
-      "note": "Selected segments of the theme and language switches read as solid blocks with their label hidden, and the bottom bar's current tab cannot be told from Home (seen in captures: the switches at 1280 px, the bar at 390 px; bogd3v/micelio#1101). The search palette's active result loses its mark (0 px at 3:1 in 6 of 6 projects) and the header's current page keeps only gaceta's own underline (44 px at 3:1 at 1280): bogd3v/micelio#1154. The slider (bogd3v/micelio#1135): picture link ring whole, arrows and dots 3:1 except on the specimen in microfilm (1.78:1). Every other stop's ring reaches 3:1 somewhere, except the specimen's post row (as in normal colors); chips are cut at 390 px. Chromium emulation, not Windows High Contrast."
+      "note": "Emulated in Chromium. Fails because of the core: the selected segment's label is hidden and the current bottom tab looks like the others (bogd3v/micelio#1101); the palette's active result loses its mark (bogd3v/micelio#1154); slider dots stay white (bogd3v/micelio#1244); the skip links' ring is partial (bogd3v/micelio#1247); outside the header, a segment beside the selected one loses a side of its ring (bogd3v/micelio#1252). In the theme, the header's lines take part of the ring of the selected mode button and of Sign in (kept, the maintainer's decision); the slider's and the unselected header mode and language buttons' rings show on four sides. In captures of five pages (prensa, 1280 px) the theme's ornaments and vignettes show; the categories' colour squares do not (their names do)."
     },
     "pointer.target-size": {
       "result": "pass",
-      "note": "axe target-size (wcag22aa) in a11y.spec.ts: no violation. Hit areas by elementFromPoint, 6 pages x 6 projects x notice shown and dismissed (72 runs): slider Previous and Next 44x44 px, gallery pictures 286x150 at least, Copy code 51x39 at least, table of contents links (opened) 508x38 at 1280 and 308x44 at 390. Under 24x24 and not meeting the 24 px circle rule of WCAG 2.5.8: only the slider dots (24x4) and two citation links of the Spanish article (22x14), which pass by the inline exception (display inline in a <sup> of a sentence). The dots' pass rests on 2.5.8's equivalent exception: Previous and Next reach every slide of every slider (42 of 42 sliders, 7 in each of 6 projects)."
+      "note": "axe reports no violation. Measured on the 6 pages at 1280, 900, 768, 390 and 320 px: targets under 24 px are spaced by the 24 px circle rule or inline in a sentence, except the slider's dots, whose slides Previous and Next reach, and the header's name link at 320 px, whose circle meets only the skip links, hidden until focused. Previous, Next and the table of contents links are over 24 px."
     },
     "pointer.dragging": {
       "result": "pass",
-      "note": "Nothing needs dragging: the slider moves with a click on Previous or Next (44x44 px), which reach every slide of every slider of the specimen and the Spanish article, or on a dot, and with the arrow keys."
+      "note": "Every slider of the specimen and the Spanish article moves with Previous and Next and the arrow keys, and by swipe at 390 px. The menu sheet closes by its Close button and by a swipe down. The lightbox, opened from one slider, changes picture by its Next button, not by a swipe. Boxes that scroll sideways on the 6 pages at 390 px scroll by swipe."
     }
   }
 }

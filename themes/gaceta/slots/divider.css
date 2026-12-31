@@ -1,13 +1,13 @@
 /* ThemeDivider: a thick-and-thin rule with a lozenge of the stamp ink in the middle */
-.gaceta-divider {
+[data-slot="ThemeDivider"] {
     display: flex;
     align-items: center;
     gap: var(--space-3);
     margin-block: var(--space-8);
 }
 
-.gaceta-divider::before,
-.gaceta-divider::after {
+[data-slot="ThemeDivider"]::before,
+[data-slot="ThemeDivider"]::after {
     content: "";
     flex: 1;
     height: 5px;

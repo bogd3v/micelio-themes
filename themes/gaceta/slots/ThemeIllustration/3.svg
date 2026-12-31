@@ -1,0 +1,5 @@
+<!-- A vignette of one ink: an aldine leaf on its stem -->
+<svg xmlns="http://www.w3.org/2000/svg" class="gaceta-vignette" viewBox="0 0 100 100">
+  <path class="gaceta-orn-fill" d="M50 80C30 64 20 47 31 34C39 25 50 30 50 41C50 30 61 25 69 34C80 47 70 64 50 80Z"/>
+  <path class="gaceta-orn-rule" d="M50 41C52 27 61 19 73 17C81 16 85 22 80 26"/>
+</svg>

@@ -1,0 +1,5 @@
+<!-- A vignette of one ink: a cartouche: a double frame with its corners -->
+<svg xmlns="http://www.w3.org/2000/svg" class="gaceta-vignette" viewBox="0 0 100 100">
+  <path class="gaceta-orn-rule" d="M12 22H88V78H12ZM18 28H82V72H18Z"/>
+  <path class="gaceta-orn-fill" d="M8 18h8v8h-8ZM84 18h8v8h-8ZM8 74h8v8h-8ZM84 74h8v8h-8ZM50 41L59 50L50 59L41 50Z"/>
+</svg>
